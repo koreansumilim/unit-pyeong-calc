@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F2E8">
+  <title>평수·㎡ 변환기 — 평수 계산·평당 가격·길이·무게·온도·부피 만능 단위 변환</title>
+  <meta name="description" content="평수↔㎡(1평=3.3058㎡)·가로×세로 넓이·평당 가격을 바로 계산하고, cm·inch·ft, kg·lb, °C·°F, mL·컵·큰술, 돈·냥·근까지 한 번에 바꾸는 무료 생활 단위 변환기. 가입 없이 브라우저에서만 계산해요.">
+  <meta name="keywords" content="평수 계산기, 평수 변환, ㎡ 평 변환, 평당 가격 계산기, 평수 계산, 제곱미터 평, 아파트 평수, 84㎡ 몇평, 59㎡ 몇평, 가로 세로 평수, 평수 ㎡, 단위 변환기, 길이 변환, 무게 변환, 온도 변환, 부피 변환, 큰술 mL, 1근 몇g, 금 1돈 g, 1냥 g, 해외직구 단위 변환">
+  <meta name="author" content="평수·만능 생활 단위 변환기">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0">
+  <link rel="canonical" href="https://koreansumilim.github.io/unit-pyeong-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="평수·만능 생활 단위 변환기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="평수·㎡ 변환기 — 평수 계산·평당 가격·길이·무게·온도·부피 만능 단위 변환">
+  <meta property="og:description" content="1평=3.3058㎡. 평수↔㎡, 가로×세로 넓이, 평당 가격은 물론 길이·무게·온도·부피·돈·냥·근까지 한 화면에서 바로 변환. 무료.">
+  <meta property="og:url" content="https://koreansumilim.github.io/unit-pyeong-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/unit-pyeong-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="평수·㎡ 변환기 — 1평 = 3.3058㎡, 25평 = 82.64㎡, 평당 가격과 생활 단위까지 한 번에">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="평수·㎡ 변환기 — 평수 계산·평당 가격·길이·무게·온도·부피 만능 단위 변환">
+  <meta name="twitter:description" content="1평=3.3058㎡. 평수↔㎡와 평당 가격, 길이·무게·온도·부피·돈·냥·근까지 한 화면에서 바로 변환. 가입 없이 무료.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/unit-pyeong-calc/previews/og.png">
+  <meta name="twitter:image:alt" content="평수·㎡ 변환기 — 25평 = 82.64㎡, 평당 가격 계산">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E5B3F'/%3E%3Crect x='11' y='19' width='42' height='24' rx='6' fill='%23FBF3DB'/%3E%3Cpath d='M19 24v9M27 24v14M35 24v9M43 24v14' stroke='%231E5B3F' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M18 52h28M40 46l6 6-6 6' fill='none' stroke='%23E08A5B' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
+  <script type="application/ld+json" id="app-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "평수·㎡ 변환기 — 만능 생활 단위 변환기",
+    "url": "https://koreansumilim.github.io/unit-pyeong-calc/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "description": "1평 = 400/121 ㎡(약 3.3058㎡) 법정 환산 계수로 평수↔㎡, 가로×세로 넓이, 평당 가격을 계산하고 길이·무게·온도·부피·금(돈·냥)·고기·채소(근)까지 한 화면에서 바꾸는 무료 생활 단위 변환기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "isAccessibleForFree": true,
+    "featureList": [
+      "평수 ↔ ㎡ 양방향 변환 (1평 = 400/121 ㎡, 1㎡ = 0.3025평)",
+      "가로(m) × 세로(m)로 ㎡·평 계산",
+      "59㎡·74㎡·84㎡·114㎡·19.8㎡ 아파트 전용면적 프리셋",
+      "평당 가격·㎡당 가격 계산",
+      "길이 cm·m·mm·inch·ft·yd 및 무게 g·kg·oz·lb 상호 변환",
+      "섭씨·화씨 변환과 mL·L·fl oz·한국 컵(200mL)·미국 컵(240mL)·큰술(15mL)·작은술(5mL) 변환",
+      "금 돈(3.75g)·냥(37.5g), 고기 1근(600g)·과일·채소 1근(375g) 변환",
+      "5~60평 ㎡ 빠른 참고표(클릭 복사), 공유 링크·결과 복사"
+    ]
+  }
+  </script>
+  <script type="application/ld+json" id="faq-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1평은 정확히 몇 ㎡인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1평은 400/121㎡로 약 3.3058㎡예요. 한 변이 6자(약 1.818m)인 정사각형의 넓이이고, 거꾸로 1㎡는 121/400평인 0.3025평으로 딱 떨어져요. 그래서 ㎡를 평으로 바꿀 때는 3.3으로 나누는 어림보다 0.3025를 곱하는 편이 정확해요. 예를 들어 84㎡는 25.41평, 59㎡는 17.85평이에요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아파트 84㎡는 왜 34평형이라고 부르나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아파트 평형 이름은 전용면적이 아니라 공급면적(전용면적 + 주거공용면적)을 기준으로 붙여요. 전용면적 84㎡는 25.41평이고, 복도·계단·엘리베이터 같은 주거공용면적을 더한 공급면적이 약 34평이어서 흔히 34평형이라고 불러요. 59㎡는 25평형, 74㎡는 30평형, 114㎡는 45평형으로 부르며 실제 공급면적은 단지마다 조금씩 달라요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "평수 계산을 빠르게 암산하려면?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "㎡에 0.3025를 곱하면 정확한 평수가 나와요. 빠르게 어림하려면 ㎡를 3.3으로 나누면 되는데, 3.3이 실제 1평(3.3058㎡)보다 작아서 계산 결과가 약 0.2% 크게 나와요. 반대로 평을 ㎡로 바꿀 때는 평수에 3.3을 곱하면 어림값이 되고, 정확히는 400/121을 곱해요. 예를 들어 25평은 25 × 400/121 = 82.64㎡이고, 84㎡는 84 × 0.3025 = 25.41평이에요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가로와 세로 길이로 평수를 구하려면?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가로(m)와 세로(m)를 곱하면 ㎡가 나오고, 여기에 0.3025를 곱하면 평수가 돼요. 예를 들어 가로 5m, 세로 6m인 방은 30㎡이고 30 × 0.3025 = 9.08평이에요. 변환기 탭 1의 ‘가로 × 세로’에 두 길이를 넣으면 ㎡와 평이 바로 계산돼요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "평당 가격은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "평당 가격은 총 금액을 평수로 나눈 값이에요. 예를 들어 매매가 5억 원인 25평 아파트는 500,000,000 ÷ 25 = 20,000,000원으로 평당 2,000만 원이에요. ㎡당 가격은 총 금액을 ㎡로 나누면 되고, 평당 가격에 0.3025를 곱한 값과 같아요. 위 예시에서는 ㎡당 6,050,000원이에요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고기 1근과 과일·채소 1근은 왜 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "고기·정육 1근은 600g이지만 과일·채소 1근은 375g이에요. 1근을 16냥으로 계산한 고기·한약재 기준과, 1관(3,750g)을 10등분한 375g으로 계산해 온 과일·채소 기준이 함께 쓰이기 때문이에요. 정육점에서 삼겹살 한 근을 주문하면 600g, 시장에서 채소 한 근을 사면 375g으로 계산해요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "금 1돈과 1냥은 몇 그램인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "금·은 같은 귀금속에서 1돈은 3.75g, 1냥은 37.5g이에요. 1냥이 10돈이기 때문에 1냥 = 37.5g으로 계산해요. 해외 금 시세는 트로이 온스(31.1035g)를 쓰기 때문에 일반 온스(28.3495g)와 구분해야 해요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "컵·큰술·온스 같은 요리 단위는 몇 mL인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한국 기준 컵은 200mL, 미국 기준 컵은 240mL로 달라요. 큰술은 15mL, 작은술은 5mL이고, 미국 액량온스(fl oz)는 약 29.5735mL예요. 해외 레시피를 볼 때는 컵이 한국식인지 미국식인지, 액량온스인지 무게 단위 온스(28.3495g)인지 꼭 확인하세요."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    :root{
+      --bg:#F7F2E8; --bg-2:#FBF8F1; --surface:#FFFFFF; --surface-2:#FFFCF6;
+      --ink:#1F2A24; --ink-2:#40514A; --muted:#6E7C74;
+      --line:#E4DCCB; --line-2:#EFE9DB;
+      --green:#1E5B3F; --green-dark:#154531; --green-2:#2B7A55; --green-soft:#E4F0E8; --green-line:#C4DDCD; --green-ink:#123B29;
+      --terra:#C05A33; --terra-2:#E08A5B; --terra-soft:#FBEAE2; --terra-line:#EFC8B8; --terra-ink:#8A3A1C;
+      --gold:#B98A1E; --gold-soft:#FBF3DB; --gold-line:#EDD9A3; --gold-ink:#7A5A0A;
+      --shadow:0 14px 36px rgba(31,42,36,.09);
+      --shadow-sm:0 4px 14px rgba(31,42,36,.07);
+      --radius:24px;
+    }
+    html,body{margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background:var(--bg); color:var(--ink); line-height:1.55; letter-spacing:-.02em;
+      -webkit-font-smoothing:antialiased; word-break:keep-all;
+    }
+    img,svg{max-width:100%;display:block}
+    button,input,select{font:inherit;color:inherit}
+    button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+    a{color:var(--green-ink)}
+    h1,h2,h3,h4,p,ul,ol,figure,dl,dd,dt{margin:0}
+    ul,ol{padding:0}
+    :focus-visible{outline:3px solid var(--terra-2);outline-offset:2px;border-radius:8px}
+    .skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;z-index:100;font-weight:800}
+    .skip:focus{left:12px;top:12px}
+    .wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
+    .hidden{display:none!important}
+
+    /* ============================================================ 상단 바 */
+    .topbar{position:sticky;top:0;z-index:40;background:rgba(251,248,241,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+    .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+    .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:.98rem;letter-spacing:-.03em}
+    .brand-mark{flex:none;width:30px;height:30px;border-radius:9px;display:block}
+    .brand b{color:var(--green)}
+    .nav{display:flex;flex-wrap:wrap;gap:6px}
+    .nav a{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:700;color:var(--ink-2);text-decoration:none;line-height:1.35}
+    .nav a:hover{border-color:var(--green-line);color:var(--green-ink);background:var(--green-soft)}
+    @media (max-width:640px){
+      .topbar-in{justify-content:center}
+      .nav{width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
+      .nav::-webkit-scrollbar{display:none}
+      .nav a{flex:none}
+    }
+
+    /* ============================================================ 히어로 */
+    .hero{
+      background:
+        radial-gradient(760px 400px at 92% -14%, var(--green-soft) 0%, rgba(255,255,255,0) 66%),
+        radial-gradient(520px 300px at -6% 4%, var(--terra-soft) 0%, rgba(255,255,255,0) 70%),
+        linear-gradient(180deg,#FCF9F3 0%, var(--bg) 100%);
+      padding:34px 0 24px;border-bottom:1px solid var(--line-2);
+    }
+    .hero-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--green-ink);border:1.5px solid var(--green-line);font-weight:800;font-size:.79rem;border-radius:999px;padding:5px 12px;line-height:1.35}
+    .badge--ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
+    .badge--terra{background:var(--terra-soft);color:var(--terra-ink);border-color:var(--terra-line)}
+    .hero h1{font-size:clamp(2rem,6.8vw,3.35rem);font-weight:800;letter-spacing:-.05em;line-height:1.13;margin:0 0 13px}
+    .hero h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 62%, var(--gold-soft) 62%);padding:0 2px}
+    .lede{font-size:clamp(.96rem,2.5vw,1.08rem);color:var(--ink-2);line-height:1.72;max-width:720px}
+    .lede b{color:var(--ink);font-weight:800}
+    .hero-facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+    .hero-facts li{background:rgba(255,255,255,.86);border:1.5px solid var(--line);border-left:4px solid var(--green);border-radius:16px;padding:11px 14px;box-shadow:var(--shadow-sm)}
+    .hero-facts li:nth-child(2){border-left-color:var(--terra)}
+    .hero-facts li:nth-child(3){border-left-color:var(--gold)}
+    .hero-facts span{display:block;font-size:.76rem;font-weight:800;color:var(--muted);letter-spacing:0;margin-bottom:2px}
+    .hero-facts b{display:block;font-size:.95rem;font-weight:800;color:var(--ink);line-height:1.45;letter-spacing:-.025em}
+    @media (max-width:820px){.hero-facts{grid-template-columns:1fr}}
+    @media (max-width:640px){.hero h1 br.only-wide{display:none}}
+
+    /* ============================================================ 섹션 공통 */
+    .sec{padding:34px 0 6px;scroll-margin-top:64px}
+    .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+    .sec-num{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 9px;background:var(--green);color:#fff;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.02em}
+    .sec-head h2{font-size:clamp(1.3rem,3.8vw,1.68rem);font-weight:800;letter-spacing:-.04em;line-height:1.25}
+    .sec-desc{color:var(--muted);font-size:.93rem;line-height:1.65;margin-bottom:16px;max-width:780px}
+    .sec-desc b{color:var(--ink-2);font-weight:800}
+    .panel{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* ============================================================ 탭 */
+    .conv-panel{padding:14px 14px 18px}
+    .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+    .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1.5px solid var(--line);background:var(--surface-2);border-radius:16px;padding:10px 12px;text-align:left;color:var(--ink-2);font-weight:800;line-height:1.3;min-height:58px}
+    .tab b{font-size:.95rem;letter-spacing:-.03em}
+    .tab small{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+    .tab:hover{border-color:var(--green-line);background:var(--green-soft)}
+    .tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px rgba(30,91,63,.22)}
+    .tab[aria-selected="true"] small{color:rgba(255,255,255,.82)}
+    @media (max-width:700px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .tab-panel{padding:4px 4px 0}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+    .toolbar .btn{padding:8px 13px;min-height:40px;font-size:.84rem}
+    .toolbar .spacer{flex:1 1 auto}
+    .toolbar-note{font-size:.76rem;color:var(--muted);font-weight:700}
+
+    /* ============================================================ 공통 입력 */
+    .field{margin-bottom:13px}
+    .field:last-of-type{margin-bottom:0}
+    .field label,.field .label{display:block;font-size:.84rem;font-weight:800;color:var(--ink-2);margin-bottom:6px;letter-spacing:-.02em}
+    .hint{font-size:.78rem;color:var(--muted);margin-top:5px;line-height:1.5}
+    input[type="number"],input[type="text"]{
+      width:100%;height:46px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface-2);
+      padding:0 13px;font-size:1rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;
+      -moz-appearance:textfield;appearance:textfield;
+    }
+    input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    input:focus{border-color:var(--green-2);background:#fff;outline:none;box-shadow:0 0 0 3px rgba(43,122,85,.15)}
+    input[aria-invalid="true"]{border-color:var(--terra);background:#FFF9F6}
+    .input-unit{position:relative}
+    .input-unit input{padding-right:44px}
+    .input-unit .unit{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:.86rem;font-weight:800;color:var(--muted);pointer-events:none}
+    .form-msg{min-height:20px;font-size:.83rem;font-weight:700;color:var(--terra-ink);margin-top:7px;line-height:1.45}
+    .form-msg.ok{color:var(--green-ink)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:10px 14px;font-size:.88rem;font-weight:800;color:var(--ink-2);line-height:1.3;min-height:44px}
+    .btn:hover{border-color:var(--green-line);background:var(--green-soft);color:var(--green-ink)}
+    .btn--primary{background:var(--green);border-color:var(--green);color:#fff}
+    .btn--primary:hover{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+    .btn--ghost{background:transparent}
+    .btn[disabled]{opacity:.45;cursor:not-allowed}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;color:var(--ink-2);line-height:1.35}
+    .chip:hover,.chip[aria-pressed="true"]{border-color:var(--green-line);background:var(--green-soft);color:var(--green-ink)}
+    .seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:3px;max-width:100%}
+    .seg button{flex:0 1 auto;border:1.5px solid transparent;background:transparent;border-radius:9px;padding:5px 11px;font-size:.82rem;font-weight:800;color:var(--muted);line-height:1.3;white-space:nowrap}
+    .seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+
+    /* ============================================================ 탭 1 — 평수 ↔ ㎡ */
+    .area-top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:14px;align-items:start}
+    .conv-box{padding:16px 16px 14px;min-width:0}
+    .big-conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+    .big-field{min-width:0}
+    .big-field label{display:block;font-size:.8rem;font-weight:800;color:var(--muted);margin-bottom:5px}
+    .big-field .input-unit input{height:62px;font-size:clamp(1.2rem,4.4vw,1.55rem);padding:0 42px 0 13px;border-radius:16px;background:#fff;letter-spacing:-.03em}
+    .big-field .input-unit .unit{font-size:clamp(.82rem,2.6vw,1rem);color:var(--green);right:12px}
+    @media (max-width:420px){
+      .big-conv{gap:5px}
+      .big-field .input-unit input{height:54px;padding:0 34px 0 10px}
+      .big-field .input-unit .unit{right:9px}
+      .swap-mark{width:30px;height:30px;font-size:.88rem;margin-bottom:12px}
+    }
+    .big-field--terra .input-unit .unit{color:var(--terra)}
+    .swap-mark{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--gold-soft);border:1.5px solid var(--gold-line);color:var(--gold-ink);font-weight:800;font-size:1rem;margin-bottom:13px}
+    .conv-summary{margin-top:11px;font-size:.95rem;font-weight:800;color:var(--green-ink);line-height:1.5;letter-spacing:-.02em}
+    .conv-summary.is-invalid{color:var(--terra-ink)}
+    .preset-label{font-size:.78rem;font-weight:800;color:var(--muted);margin-top:13px;margin-bottom:5px;letter-spacing:0}
+    .preset-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .preset{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1.5px solid var(--line);background:var(--surface-2);border-radius:13px;padding:7px 8px 6px;text-align:left;line-height:1.3;min-width:0}
+    .preset b{font-size:.88rem;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+    .preset small{font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
+    .preset:hover{border-color:var(--green-line);background:var(--green-soft)}
+    .preset.is-active{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px rgba(43,122,85,.14)}
+    .preset.is-active b{color:var(--green-ink)}
+    @media (max-width:760px){.preset-row{grid-template-columns:repeat(2,minmax(0,1fr))}.preset-row .preset:last-child{grid-column:1 / -1}}
+    .info-note{margin-top:12px;background:var(--gold-soft);border:1.5px solid var(--gold-line);border-radius:14px;padding:10px 12px;font-size:.8rem;color:var(--gold-ink);line-height:1.6;font-weight:700}
+    .info-note b{font-weight:800;color:#5E4506}
+
+    .side-col{display:grid;gap:14px;min-width:0}
+    .sub-card{padding:16px 16px 14px;min-width:0}
+    .sub-card h3{font-size:1rem;font-weight:800;letter-spacing:-.03em;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+    .sub-card h3 .dot{width:9px;height:9px;border-radius:3px;background:var(--terra);display:inline-block;flex:none}
+    .row2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+    .row2 .times{padding-bottom:12px;font-weight:800;color:var(--muted);font-size:1.05rem}
+    .rect-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-top:11px;background:var(--green-soft);border:1.5px solid var(--green-line);border-radius:14px;padding:11px 13px}
+    .rect-result b{font-size:clamp(1.35rem,4vw,1.7rem);font-weight:800;color:var(--green-ink);letter-spacing:-.04em;line-height:1.2}
+    .rect-result span{font-size:1.02rem;font-weight:800;color:var(--terra-ink);letter-spacing:-.03em}
+    .rect-text{font-size:.82rem;font-weight:700;color:var(--ink-2);margin-top:7px;line-height:1.5}
+    .formula-mini{background:var(--surface-2);border:1.5px dashed var(--line);border-radius:16px;padding:13px 14px}
+    .formula-mini h3{font-size:.92rem;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+    .formula-mini p{font-size:.82rem;color:var(--ink-2);line-height:1.7}
+    .formula-mini code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--green-ink)}
+
+    /* ============================================================ 평당 가격 */
+    .price-panel{margin-top:14px;padding:16px 16px 14px}
+    .price-panel h3{font-size:1.04rem;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:7px}
+    .price-panel h3 .dot{width:9px;height:9px;border-radius:3px;background:var(--green);display:inline-block;flex:none}
+    .price-panel .price-desc{font-size:.83rem;color:var(--muted);line-height:1.6;margin-top:4px;margin-bottom:12px}
+    .price-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:start}
+    .price-grid .field{margin-bottom:0}
+    .price-area-box{display:grid;gap:6px}
+    .price-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+    .price-tile{background:var(--surface-2);border:1.5px solid var(--line);border-radius:16px;padding:12px 13px 11px;min-width:0}
+    .price-tile span{display:block;font-size:.76rem;font-weight:800;color:var(--muted);margin-bottom:3px}
+    .price-tile b{display:block;font-size:clamp(1.2rem,3.6vw,1.55rem);font-weight:800;color:var(--ink);letter-spacing:-.045em;line-height:1.2}
+    .price-tile small{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:-.01em;word-break:break-all}
+    .price-tile--main{background:linear-gradient(150deg,#1E5B3F 0%,#154531 100%);border-color:var(--green-dark)}
+    .price-tile--main span{color:rgba(255,255,255,.78)}
+    .price-tile--main b{color:#fff}
+    .price-tile--main small{color:rgba(255,255,255,.8)}
+    @media (max-width:820px){.price-grid{grid-template-columns:1fr}}
+    @media (max-width:640px){.price-results{grid-template-columns:1fr}}
+    @media (max-width:920px){.area-top{grid-template-columns:1fr}}
+
+    /* ============================================================ 탭 2·3·4 — 단위 그리드 */
+    .group-card{padding:16px 16px 14px;margin-bottom:12px;min-width:0}
+    .group-card h3{font-size:1.04rem;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+    .group-card h3 .dot{width:9px;height:9px;border-radius:3px;background:var(--green);display:inline-block;flex:none}
+    .group-card h3 .dot--terra{background:var(--terra)}
+    .group-card h3 .dot--gold{background:var(--gold)}
+    .group-desc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:11px}
+    .unit-grid{display:grid;gap:10px}
+    .unit-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .unit-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .unit-field{min-width:0}
+    .unit-field label{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:.8rem;font-weight:800;color:var(--ink-2);margin-bottom:5px;letter-spacing:-.02em}
+    .unit-field label small{font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+    .unit-field .input-unit input{background:#fff}
+    .unit-field input{background:#fff}
+    .unit-field.is-base input{border-color:var(--green-line);background:var(--green-soft);color:var(--green-ink)}
+    .unit-field .input-unit .unit{font-size:.78rem;right:11px}
+    .unit-field .input-unit input{padding-right:34px}
+    .unit-field .input-unit input.unit-wide{padding-right:58px}
+    .unit-field .input-unit .unit.unit-wide{font-size:.7rem}
+    @media (max-width:760px){
+      .unit-grid--3,.unit-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:380px){
+      .unit-grid--3,.unit-grid--4{grid-template-columns:1fr}
+    }
+    .temp-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;max-width:620px}
+    .temp-eq{align-self:center;padding-top:20px;font-weight:800;color:var(--muted);font-size:1.05rem}
+    .temp-note{font-size:.8rem;font-weight:700;color:var(--ink-2);margin-top:8px}
+    .temp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+    /* ============================================================ 탭 4 — 한국 단위 */
+    .korean-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:start}
+    .korean-col{display:grid;gap:12px;min-width:0}
+    .korean-col .group-card{margin-bottom:0}
+    .row2--tight{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .meat-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+    .meat-controls .meat-input{width:120px}
+    .meat-out{background:var(--green-soft);border:1.5px solid var(--green-line);border-radius:14px;padding:11px 13px;margin-top:10px}
+    .meat-out b{display:block;font-size:1.15rem;font-weight:800;color:var(--green-ink);letter-spacing:-.035em;line-height:1.35}
+    .meat-out span{display:block;font-size:.82rem;font-weight:700;color:var(--ink-2);margin-top:3px;line-height:1.5}
+    .meat-static{font-size:.8rem;font-weight:700;color:var(--muted);line-height:1.6;margin-top:8px}
+    @media (max-width:900px){.korean-grid{grid-template-columns:1fr}}
+
+    /* ============================================================ 빠른 참고표 */
+    .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1.5px solid var(--line-2);border-radius:16px;background:#fff}
+    table{border-collapse:collapse;width:100%;font-size:.86rem}
+    th,td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line-2);white-space:nowrap}
+    thead th{background:var(--green-soft);color:var(--green-ink);font-weight:800;font-size:.78rem;border-bottom:1.5px solid var(--green-line)}
+    tbody th{font-weight:800;color:var(--ink);background:var(--surface-2);text-align:left}
+    tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+    .pyeong-table{min-width:300px}
+    .pyeong-table th,.pyeong-table td{padding:5px 10px}
+    .pyeong-table tbody th{font-size:.84rem}
+    .pyeong-table tbody tr{cursor:pointer}
+    .pyeong-table tbody tr:hover th,.pyeong-table tbody tr:hover td{background:var(--green-soft)}
+    .pyeong-table td.pv{font-weight:800;color:var(--green-ink);font-variant-numeric:tabular-nums}
+    .pyeong-table td.pc{width:58px}
+    .mini-copy{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:3px 8px;font-size:.72rem;font-weight:800;color:var(--ink-2);line-height:1.4}
+    .mini-copy:hover{border-color:var(--green-line);background:var(--green-soft);color:var(--green-ink)}
+    .table-note{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:8px}
+    .table-note b{color:var(--ink-2)}
+
+    /* ============================================================ 전용 vs 공급 */
+    .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .guide-card{padding:15px 16px 13px}
+    .guide-card .step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--green-soft);color:var(--green-ink);font-size:.76rem;font-weight:800;margin-bottom:7px}
+    .guide-card h3{font-size:.98rem;font-weight:800;letter-spacing:-.03em;margin-bottom:5px}
+    .guide-card p{font-size:.84rem;color:var(--ink-2);line-height:1.65}
+    .guide-card p b{color:var(--ink);font-weight:800}
+    .area-table{margin-top:14px;padding:15px 16px 13px}
+    .area-table h3{font-size:.98rem;font-weight:800;letter-spacing:-.03em;margin-bottom:3px}
+    .area-table p{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:10px}
+    .area-table table{min-width:520px}
+    .area-table td b{color:var(--green-ink);font-weight:800}
+    .area-table td.tp{color:var(--terra-ink);font-weight:800}
+    @media (max-width:820px){.guide-grid{grid-template-columns:1fr}}
+
+    /* ============================================================ 공식 카드 */
+    .formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .formula-card{padding:15px 16px 13px;background:var(--surface)}
+    .formula-card h3{font-size:.95rem;font-weight:800;letter-spacing:-.03em;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+    .formula-card h3 i{width:9px;height:9px;border-radius:3px;display:inline-block;background:var(--green);flex:none}
+    .formula-card:nth-child(2n) h3 i{background:var(--terra)}
+    .formula-card p{font-size:.84rem;color:var(--ink-2);line-height:1.8}
+    .formula-card code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--green-ink);word-break:break-all}
+    @media (max-width:700px){.formula-grid{grid-template-columns:1fr}}
+
+    /* ============================================================ FAQ */
+    .faq-list{display:grid;gap:8px}
+    .faq-item{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+    .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:9px;padding:13px 15px;font-weight:800;font-size:.95rem;letter-spacing:-.025em;line-height:1.5}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::before{content:"Q";flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--green);color:#fff;font-size:.72rem;font-weight:800;margin-top:1px}
+    .faq-item summary::after{content:"+";margin-left:auto;flex:none;color:var(--green);font-weight:800;font-size:1.15rem;line-height:1.2}
+    .faq-item[open] summary::after{content:"−"}
+    .faq-item[open] summary{color:var(--green-ink)}
+    .faq-a{padding:0 15px 14px 46px;font-size:.88rem;color:var(--ink-2);line-height:1.72}
+    .faq-a p{margin:0}
+    @media (max-width:480px){.faq-a{padding-left:15px}}
+
+    /* ============================================================ 근거 */
+    .src-list{list-style:none;display:grid;gap:8px}
+    .src-list li{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font-size:.84rem;line-height:1.55;color:var(--ink-2)}
+    .src-list a{font-weight:800;color:var(--green-ink);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+    .src-list span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+    .src-list .src-date{display:inline-block;margin-left:6px;font-size:.72rem;font-weight:800;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:0 7px}
+    .warn-banner{margin-top:14px;background:var(--gold-soft);border:1.5px solid var(--gold-line);border-radius:18px;padding:13px 16px;font-size:.86rem;color:var(--gold-ink);line-height:1.65;font-weight:700}
+    .warn-banner b{font-weight:800;color:#5E4506}
+
+    /* ============================================================ 푸터 */
+    .footer{margin-top:34px;border-top:1px solid var(--line);background:#FBF8F1;padding:20px 0 26px}
+    .footer p{font-size:.8rem;color:var(--muted);line-height:1.65}
+    .footer b{color:var(--ink-2);font-weight:800}
+    .footer .foot-brand{font-weight:800;color:var(--ink);font-size:.9rem;margin-bottom:4px}
+
+    /* ============================================================ 토스트 */
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:rgba(31,42,36,.96);color:#fff;border-radius:999px;padding:10px 18px;font-size:.86rem;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *{transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#conv">변환기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1E5B3F"/><rect x="11" y="19" width="42" height="24" rx="6" fill="#FBF3DB"/><path d="M19 24v9M27 24v14M35 24v9M43 24v14" stroke="#1E5B3F" stroke-width="3.4" stroke-linecap="round"/><path d="M18 52h28M40 46l6 6-6 6" fill="none" stroke="#E08A5B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>평수·<b>만능 단위 변환기</b></span>
+    </a>
+    <nav class="nav" aria-label="페이지 바로가기">
+      <a href="#conv">변환기</a>
+      <a href="#guide">전용·공급</a>
+      <a href="#formulas">환산 공식</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">근거</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================================================ 히어로 -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge">무료 · 가입 없음</span>
+        <span class="badge badge--ghost">외부 전송 0 · 브라우저에서만 계산</span>
+        <span class="badge badge--terra">1평 = 400/121 ㎡ 정확 환산</span>
+      </div>
+      <h1>평수·㎡, <em>한 화면</em>에서<br class="only-wide"> 전부 바꾸는 생활 단위 변환기</h1>
+      <p class="lede">평수와 ㎡를 양방향으로 바꾸고 <b>가로×세로 넓이</b>와 <b>평당 가격</b>까지 바로 계산해요. 해외직구 <b>길이·무게</b>, 에어프라이어 <b>온도</b>, 요리 <b>부피(컵·큰술)</b>, 금 <b>돈·냥</b>과 고기·채소 <b>근</b>까지 4개 탭에 담았어요.</p>
+      <ul class="hero-facts">
+        <li><span>정확한 환산 계수</span><b>1평 = 400/121㎡ ≈ 3.3058㎡ · 1㎡ = 0.3025평</b></li>
+        <li><span>아파트 전용면적</span><b>59㎡ 17.85평 · 84㎡ 25.41평 · 114㎡ 34.49평</b></li>
+        <li><span>평당 가격 한눈에</span><b>5억 ÷ 25평 = 평당 2,000만 원 · ㎡당 605만 원</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 01 변환기 -->
+  <section class="sec" id="conv">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">01</span><h2>평수·만능 생활 단위 변환기</h2></div>
+      <p class="sec-desc">탭을 고르고 값을 입력하면 <b>다른 단위로 즉시</b> 바뀌어요. 입력한 값은 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않아요.</p>
+
+      <div class="panel conv-panel" id="convPanel">
+        <div class="tabs" role="tablist" aria-label="단위 변환 탭">
+          <button type="button" class="tab" id="tab-area" role="tab" aria-selected="true" aria-controls="panel-area" data-tab="area"><b>평수 ↔ ㎡</b><small>가로×세로 · 평당 가격</small></button>
+          <button type="button" class="tab" id="tab-length" role="tab" aria-selected="false" aria-controls="panel-length" data-tab="length" tabindex="-1"><b>길이 · 무게</b><small>해외직구 · 택배</small></button>
+          <button type="button" class="tab" id="tab-temp" role="tab" aria-selected="false" aria-controls="panel-temp" data-tab="temp" tabindex="-1"><b>온도 · 부피</b><small>요리 · 오븐 · 미국 단위</small></button>
+          <button type="button" class="tab" id="tab-korean" role="tab" aria-selected="false" aria-controls="panel-korean" data-tab="korean" tabindex="-1"><b>한국 단위</b><small>돈·냥·근 · 평 참고표</small></button>
+        </div>
+
+        <!-- ---------------------------------------------------- 탭 1: 평수 ↔ ㎡ -->
+        <section class="tab-panel" id="panel-area" role="tabpanel" aria-labelledby="tab-area">
+          <div class="area-top">
+            <div class="panel conv-box">
+              <div class="big-conv">
+                <div class="big-field">
+                  <label for="pyeongInput">평</label>
+                  <div class="input-unit"><input id="pyeongInput" type="number" inputmode="decimal" step="any" min="0" value="25" placeholder="평수"><span class="unit">평</span></div>
+                </div>
+                <span class="swap-mark" aria-hidden="true">⇄</span>
+                <div class="big-field big-field--terra">
+                  <label for="sqmInput">제곱미터</label>
+                  <div class="input-unit"><input id="sqmInput" type="number" inputmode="decimal" step="any" min="0" value="82.64" placeholder="㎡"><span class="unit">㎡</span></div>
+                </div>
+              </div>
+              <p class="conv-summary" id="areaSummary" aria-live="polite">25평 = 82.64㎡ · 한 변이 약 9.09m인 정사각형</p>
+              <p class="form-msg" id="areaMsg" aria-live="polite"></p>
+              <p class="preset-label">아파트 전용면적 대표 예시 — 눌러서 바로 넣기</p>
+              <div class="preset-row" id="presetRow">
+                <button type="button" class="preset" data-sqm="59"><b>59㎡</b><small>25평형 · 17.85평</small></button>
+                <button type="button" class="preset" data-sqm="74"><b>74㎡</b><small>30평형 · 22.39평</small></button>
+                <button type="button" class="preset" data-sqm="84"><b>84㎡</b><small>34평형 · 25.41평</small></button>
+                <button type="button" class="preset" data-sqm="114"><b>114㎡</b><small>45평형 · 34.49평</small></button>
+                <button type="button" class="preset" data-sqm="19.8"><b>19.8㎡</b><small>원룸 · 5.99평</small></button>
+              </div>
+              <div class="info-note"><b>전용면적과 공급면적</b> — 아파트 ‘25평형’은 공급면적 기준 이름이에요. 전용면적 59㎡는 17.85평이고, 여기에 주거공용면적(복도·계단·엘리베이터 등)을 더한 공급면적이 약 25평이라 ‘25평형’으로 불러요.</div>
+            </div>
+            <div class="side-col">
+              <div class="panel sub-card">
+                <h3><span class="dot"></span>가로 × 세로 → ㎡ · 평</h3>
+                <div class="row2">
+                  <div class="field">
+                    <label for="widthInput">가로 (m)</label>
+                    <div class="input-unit"><input id="widthInput" type="number" inputmode="decimal" step="any" min="0" value="5" placeholder="예: 5"><span class="unit">m</span></div>
+                  </div>
+                  <span class="times" aria-hidden="true">×</span>
+                  <div class="field">
+                    <label for="heightInput">세로 (m)</label>
+                    <div class="input-unit"><input id="heightInput" type="number" inputmode="decimal" step="any" min="0" value="5" placeholder="예: 6"><span class="unit">m</span></div>
+                  </div>
+                </div>
+                <div class="rect-result"><b id="rectSqm">25㎡</b><span id="rectPyeong">7.56평</span></div>
+                <p class="rect-text" id="rectText">5m × 5m = 25㎡ = 7.56평</p>
+                <p class="form-msg" id="rectMsg" aria-live="polite"></p>
+              </div>
+              <div class="formula-mini">
+                <h3>정확한 환산 계수</h3>
+                <p><code>1평 = 400/121 ㎡</code> ≈ 3.3058㎡ · <code>1㎡ = 121/400 평</code> = 0.3025평<br>가로(m) × 세로(m) = ㎡ → ㎡ × 0.3025 = 평</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel price-panel" id="pricePanel">
+            <h3><span class="dot"></span>평당 가격 · ㎡당 가격 계산</h3>
+            <p class="price-desc">매매가·전세가·인테리어 비용과 면적을 넣으면 평당 단가와 ㎡당 단가를 바로 계산해요.</p>
+            <div class="price-grid">
+              <div class="field">
+                <label for="priceInput">총 금액 (매매가 · 전세가 · 인테리어 비용)</label>
+                <div class="input-unit"><input id="priceInput" type="number" inputmode="numeric" step="1" min="0" value="500000000" placeholder="예: 500000000"><span class="unit">원</span></div>
+                <div class="chips" aria-label="금액 빠른 선택">
+                  <button type="button" class="chip" data-price="300000000">3억</button>
+                  <button type="button" class="chip" data-price="500000000">5억</button>
+                  <button type="button" class="chip" data-price="800000000">8억</button>
+                  <button type="button" class="chip" data-price="1000000000">10억</button>
+                  <button type="button" class="chip" data-price="1500000000">15억</button>
+                </div>
+              </div>
+              <div class="field price-area-box">
+                <label for="priceAreaInput">면적</label>
+                <div class="seg" role="group" aria-label="면적 단위">
+                  <button type="button" id="priceUnitPyeong" aria-pressed="true">평</button>
+                  <button type="button" id="priceUnitSqm" aria-pressed="false">㎡</button>
+                </div>
+                <div class="input-unit"><input id="priceAreaInput" type="number" inputmode="decimal" step="any" min="0" value="25" placeholder="예: 25"><span class="unit" id="priceAreaUnit">평</span></div>
+              </div>
+            </div>
+            <div class="price-results">
+              <div class="price-tile price-tile--main"><span>평당 가격</span><b id="pricePerPyeong">2,000만 원</b><small id="pricePerPyeongSub">20,000,000원 / 평</small></div>
+              <div class="price-tile"><span>㎡당 가격</span><b id="pricePerSqm">605만 원</b><small id="pricePerSqmSub">6,050,000원 / ㎡</small></div>
+              <div class="price-tile"><span>면적 환산</span><b id="priceAreaEq">25평 = 82.64㎡</b><small id="priceTotalSub">총 5억 원 기준</small></div>
+            </div>
+            <p class="form-msg" id="priceMsg" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------------------- 탭 2: 길이·무게 -->
+        <section class="tab-panel hidden" id="panel-length" role="tabpanel" aria-labelledby="tab-length">
+          <div class="panel group-card">
+            <h3><span class="dot"></span>길이 — 해외직구 · 인테리어 · 택배</h3>
+            <p class="group-desc">아무 칸에나 숫자를 넣으면 나머지 단위로 바로 바뀌어요. 1 inch = 2.54cm · 1 ft = 30.48cm · 1 yd = 91.44cm</p>
+            <div class="unit-grid unit-grid--3">
+              <div class="unit-field"><label for="len-cm">센티미터 <small>cm</small></label><div class="input-unit"><input class="len-input" id="len-cm" data-unit="cm" type="number" inputmode="decimal" step="any" min="0" value="100" aria-label="센티미터"><span class="unit">cm</span></div></div>
+              <div class="unit-field"><label for="len-m">미터 <small>m</small></label><div class="input-unit"><input class="len-input" id="len-m" data-unit="m" type="number" inputmode="decimal" step="any" min="0" value="1" aria-label="미터"><span class="unit">m</span></div></div>
+              <div class="unit-field"><label for="len-mm">밀리미터 <small>mm</small></label><div class="input-unit"><input class="len-input" id="len-mm" data-unit="mm" type="number" inputmode="decimal" step="any" min="0" value="1000" aria-label="밀리미터"><span class="unit">mm</span></div></div>
+              <div class="unit-field"><label for="len-inch">인치 <small>inch</small></label><div class="input-unit"><input class="len-input" id="len-inch" data-unit="inch" type="number" inputmode="decimal" step="any" min="0" value="39.3701" aria-label="인치"><span class="unit">in</span></div></div>
+              <div class="unit-field"><label for="len-ft">피트 <small>ft</small></label><div class="input-unit"><input class="len-input" id="len-ft" data-unit="ft" type="number" inputmode="decimal" step="any" min="0" value="3.2808" aria-label="피트"><span class="unit">ft</span></div></div>
+              <div class="unit-field"><label for="len-yd">야드 <small>yd</small></label><div class="input-unit"><input class="len-input" id="len-yd" data-unit="yd" type="number" inputmode="decimal" step="any" min="0" value="1.0936" aria-label="야드"><span class="unit">yd</span></div></div>
+            </div>
+            <p class="form-msg" id="lenMsg" aria-live="polite"></p>
+          </div>
+          <div class="panel group-card">
+            <h3><span class="dot dot--terra"></span>무게 — 해외직구 · 택배 · 레시피</h3>
+            <p class="group-desc">아무 칸에나 숫자를 넣으면 나머지 단위로 바로 바뀌어요. 1 oz = 28.3495g · 1 lb = 453.592g</p>
+            <div class="unit-grid unit-grid--4">
+              <div class="unit-field"><label for="wt-g">그램 <small>g</small></label><div class="input-unit"><input class="wt-input" id="wt-g" data-unit="g" type="number" inputmode="decimal" step="any" min="0" value="1000" aria-label="그램"><span class="unit">g</span></div></div>
+              <div class="unit-field"><label for="wt-kg">킬로그램 <small>kg</small></label><div class="input-unit"><input class="wt-input" id="wt-kg" data-unit="kg" type="number" inputmode="decimal" step="any" min="0" value="1" aria-label="킬로그램"><span class="unit">kg</span></div></div>
+              <div class="unit-field"><label for="wt-oz">온스 <small>oz</small></label><div class="input-unit"><input class="wt-input" id="wt-oz" data-unit="oz" type="number" inputmode="decimal" step="any" min="0" value="35.274" aria-label="온스"><span class="unit">oz</span></div></div>
+              <div class="unit-field"><label for="wt-lb">파운드 <small>lb</small></label><div class="input-unit"><input class="wt-input" id="wt-lb" data-unit="lb" type="number" inputmode="decimal" step="any" min="0" value="2.2046" aria-label="파운드"><span class="unit">lb</span></div></div>
+            </div>
+            <p class="form-msg" id="wtMsg" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------------------- 탭 3: 온도·부피 -->
+        <section class="tab-panel hidden" id="panel-temp" role="tabpanel" aria-labelledby="tab-temp">
+          <div class="panel group-card">
+            <h3><span class="dot dot--terra"></span>온도 — 에어프라이어 · 오븐 · 미국 날씨</h3>
+            <p class="group-desc">섭씨(°C)나 화씨(°F) 중 아무 칸에나 넣으면 반대쪽이 바로 바뀌어요. °F = °C × 9/5 + 32</p>
+            <div class="temp-row">
+              <div class="unit-field"><label for="temp-c">섭씨 <small>°C</small></label><div class="input-unit"><input id="temp-c" type="number" inputmode="decimal" step="any" value="180" aria-label="섭씨"><span class="unit">°C</span></div></div>
+              <span class="temp-eq" aria-hidden="true">=</span>
+              <div class="unit-field"><label for="temp-f">화씨 <small>°F</small></label><div class="input-unit"><input id="temp-f" type="number" inputmode="decimal" step="any" value="356" aria-label="화씨"><span class="unit">°F</span></div></div>
+            </div>
+            <div class="temp-chips" aria-label="자주 쓰는 온도">
+              <button type="button" class="chip" data-tempc="180">에어프라이어 180°C</button>
+              <button type="button" class="chip" data-tempc="200">오븐 200°C</button>
+              <button type="button" class="chip" data-tempc="36.5">체온 36.5°C</button>
+              <button type="button" class="chip" data-tempc="-18">냉동실 -18°C</button>
+              <button type="button" class="chip" data-tempc="20">실온 20°C</button>
+            </div>
+            <p class="form-msg" id="tempMsg" aria-live="polite"></p>
+          </div>
+          <div class="panel group-card">
+            <h3><span class="dot"></span>부피 — 요리 · 베이킹 · 해외 레시피</h3>
+            <p class="group-desc">한국 컵(200mL)과 미국 컵(240mL)을 구분했어요. 1 fl oz(미국) = 29.5735mL · 큰술 15mL · 작은술 5mL</p>
+            <div class="unit-grid unit-grid--4">
+              <div class="unit-field"><label for="vol-ml">밀리리터 <small>mL</small></label><div class="input-unit"><input class="vol-input" id="vol-ml" data-unit="ml" type="number" inputmode="decimal" step="any" min="0" value="200" aria-label="밀리리터"><span class="unit">mL</span></div></div>
+              <div class="unit-field"><label for="vol-l">리터 <small>L</small></label><div class="input-unit"><input class="vol-input" id="vol-l" data-unit="l" type="number" inputmode="decimal" step="any" min="0" value="0.2" aria-label="리터"><span class="unit">L</span></div></div>
+              <div class="unit-field"><label for="vol-floz">액량온스 <small>미국 fl oz</small></label><div class="input-unit"><input class="vol-input" id="vol-floz" data-unit="floz" type="number" inputmode="decimal" step="any" min="0" value="6.7628" aria-label="미국 액량온스"><span class="unit unit-wide">fl oz</span></div></div>
+              <div class="unit-field"><label for="vol-cupkr">컵 <small>한국 200mL</small></label><div class="input-unit"><input class="vol-input" id="vol-cupkr" data-unit="cupkr" type="number" inputmode="decimal" step="any" min="0" value="1" aria-label="한국 컵 200밀리리터"><span class="unit">컵</span></div></div>
+              <div class="unit-field"><label for="vol-cupus">컵 <small>미국 240mL</small></label><div class="input-unit"><input class="vol-input" id="vol-cupus" data-unit="cupus" type="number" inputmode="decimal" step="any" min="0" value="0.8333" aria-label="미국 컵 240밀리리터"><span class="unit">컵</span></div></div>
+              <div class="unit-field"><label for="vol-tbsp">큰술 <small>15mL</small></label><div class="input-unit"><input class="vol-input" id="vol-tbsp" data-unit="tbsp" type="number" inputmode="decimal" step="any" min="0" value="13.3333" aria-label="큰술 15밀리리터"><span class="unit">큰술</span></div></div>
+              <div class="unit-field"><label for="vol-tsp">작은술 <small>5mL</small></label><div class="input-unit"><input class="vol-input" id="vol-tsp" data-unit="tsp" type="number" inputmode="decimal" step="any" min="0" value="40" aria-label="작은술 5밀리리터"><span class="unit">작은술</span></div></div>
+            </div>
+            <p class="form-msg" id="volMsg" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------------------- 탭 4: 한국 단위 -->
+        <section class="tab-panel hidden" id="panel-korean" role="tabpanel" aria-labelledby="tab-korean">
+          <div class="korean-grid">
+            <div class="korean-col">
+              <div class="panel group-card">
+                <h3><span class="dot dot--gold"></span>금 · 귀금속 — 돈 · 냥 · g</h3>
+                <p class="group-desc">금 1돈 = 3.75g, 1냥 = 37.5g(10돈)이에요. 아무 칸에나 넣으면 바로 바뀌어요.</p>
+                <div class="unit-grid unit-grid--3">
+                  <div class="unit-field"><label for="gold-g">그램 <small>g</small></label><div class="input-unit"><input class="gold-input" id="gold-g" data-unit="g" type="number" inputmode="decimal" step="any" min="0" value="3.75" aria-label="금 그램"><span class="unit">g</span></div></div>
+                  <div class="unit-field"><label for="gold-don">돈 <small>3.75g</small></label><div class="input-unit"><input class="gold-input" id="gold-don" data-unit="don" type="number" inputmode="decimal" step="any" min="0" value="1" aria-label="금 돈"><span class="unit">돈</span></div></div>
+                  <div class="unit-field"><label for="gold-nyang">냥 <small>37.5g</small></label><div class="input-unit"><input class="gold-input" id="gold-nyang" data-unit="nyang" type="number" inputmode="decimal" step="any" min="0" value="0.1" aria-label="금 냥"><span class="unit">냥</span></div></div>
+                </div>
+                <p class="form-msg" id="goldMsg" aria-live="polite"></p>
+              </div>
+              <div class="panel group-card">
+                <h3><span class="dot dot--terra"></span>고기 · 과일·채소 — 근</h3>
+                <p class="group-desc">같은 ‘1근’도 고기·정육은 600g, 과일·채소는 375g이에요.</p>
+                <div class="meat-controls">
+                  <div class="meat-input"><input id="meatVal" type="number" inputmode="decimal" step="any" min="0" value="1" aria-label="근 또는 그램 값"></div>
+                  <div class="seg" role="group" aria-label="입력 단위">
+                    <button type="button" id="meatUnitGeun" aria-pressed="true">근</button>
+                    <button type="button" id="meatUnitG" aria-pressed="false">g</button>
+                  </div>
+                  <div class="seg" role="group" aria-label="품목">
+                    <button type="button" id="meatTypeMeat" aria-pressed="true">고기·정육 600g</button>
+                    <button type="button" id="meatTypeProduce" aria-pressed="false">과일·채소 375g</button>
+                  </div>
+                </div>
+                <div class="meat-out"><b id="meatOut">고기·정육 1근 = 600g (0.6kg)</b><span id="meatOutSub">과일·채소 기준 1근(375g)으로 보면 1.6근이에요.</span></div>
+                <p class="form-msg" id="meatMsg" aria-live="polite"></p>
+                <p class="meat-static">참고: 중국 1근(市斤)은 500g이라 해외 레시피·직구는 기준을 확인하세요.</p>
+              </div>
+            </div>
+            <div class="panel group-card">
+              <h3><span class="dot"></span>평 ↔ ㎡ 빠른 참고표</h3>
+              <p class="group-desc">자주 찾는 5~60평을 ㎡로 바꿨어요. 행을 누르면 “10평 = 33.06㎡”처럼 복사돼요.</p>
+              <div class="table-scroll">
+                <table class="pyeong-table" id="pyeongTable">
+                  <thead><tr><th scope="col">평</th><th scope="col">㎡</th><th scope="col">복사</th></tr></thead>
+                  <tbody>
+                    <tr data-pyeong="5"><th scope="row">5평</th><td class="pv">16.53㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="5평 = 16.53㎡">복사</button></td></tr>
+                    <tr data-pyeong="6"><th scope="row">6평</th><td class="pv">19.83㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="6평 = 19.83㎡">복사</button></td></tr>
+                    <tr data-pyeong="7"><th scope="row">7평</th><td class="pv">23.14㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="7평 = 23.14㎡">복사</button></td></tr>
+                    <tr data-pyeong="8"><th scope="row">8평</th><td class="pv">26.45㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="8평 = 26.45㎡">복사</button></td></tr>
+                    <tr data-pyeong="10"><th scope="row">10평</th><td class="pv">33.06㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="10평 = 33.06㎡">복사</button></td></tr>
+                    <tr data-pyeong="12"><th scope="row">12평</th><td class="pv">39.67㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="12평 = 39.67㎡">복사</button></td></tr>
+                    <tr data-pyeong="15"><th scope="row">15평</th><td class="pv">49.59㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="15평 = 49.59㎡">복사</button></td></tr>
+                    <tr data-pyeong="18"><th scope="row">18평</th><td class="pv">59.50㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="18평 = 59.50㎡">복사</button></td></tr>
+                    <tr data-pyeong="20"><th scope="row">20평</th><td class="pv">66.12㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="20평 = 66.12㎡">복사</button></td></tr>
+                    <tr data-pyeong="24"><th scope="row">24평</th><td class="pv">79.34㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="24평 = 79.34㎡">복사</button></td></tr>
+                    <tr data-pyeong="25"><th scope="row">25평</th><td class="pv">82.64㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="25평 = 82.64㎡">복사</button></td></tr>
+                    <tr data-pyeong="30"><th scope="row">30평</th><td class="pv">99.17㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="30평 = 99.17㎡">복사</button></td></tr>
+                    <tr data-pyeong="34"><th scope="row">34평</th><td class="pv">112.40㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="34평 = 112.40㎡">복사</button></td></tr>
+                    <tr data-pyeong="40"><th scope="row">40평</th><td class="pv">132.23㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="40평 = 132.23㎡">복사</button></td></tr>
+                    <tr data-pyeong="50"><th scope="row">50평</th><td class="pv">165.29㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="50평 = 165.29㎡">복사</button></td></tr>
+                    <tr data-pyeong="60"><th scope="row">60평</th><td class="pv">198.35㎡</td><td class="pc"><button type="button" class="mini-copy" data-copy="60평 = 198.35㎡">복사</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note"><b>1평 = 400/121㎡</b> 법정 환산 계수로 계산했어요. 행을 누르면 “평 = ㎡” 문구가 클립보드에 복사돼요.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <button type="button" class="btn btn--primary" id="shareBtn">공유 링크 복사</button>
+          <button type="button" class="btn" id="copyResultBtn">결과 복사</button>
+          <button type="button" class="btn btn--ghost" id="resetBtn">기본값으로</button>
+          <span class="spacer"></span>
+          <span class="toolbar-note">입력값은 서버로 전송·저장되지 않아요</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 02 전용면적 vs 공급면적 -->
+  <section class="sec" id="guide">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2>아파트 평형 — 전용면적과 공급면적</h2></div>
+      <p class="sec-desc">같은 집인데 <b>전용 84㎡</b>와 <b>34평형</b>이 함께 쓰이는 이유예요. 계약서에는 ㎡(전용면적)가 적히고, 시장에서는 공급면적을 평으로 바꾼 평형 이름을 많이 써요.</p>
+      <div class="guide-grid">
+        <div class="panel guide-card"><span class="step">1</span><h3>전용면적</h3><p>현관 안쪽 <b>실제로 쓰는 실내 면적</b>이에요. 계약서와 등기부에 적히는 숫자이고, 59㎡·84㎡·114㎡가 모두 전용면적이에요.</p></div>
+        <div class="panel guide-card"><span class="step">2</span><h3>주거공용면적</h3><p>복도·계단·엘리베이터·경비실처럼 <b>입주민이 함께 쓰는 공간</b>을 세대별로 나눈 면적이에요.</p></div>
+        <div class="panel guide-card"><span class="step">3</span><h3>공급면적 = 전용 + 주거공용</h3><p>흔히 말하는 <b>‘25평형·34평형’</b>은 이 공급면적을 평으로 바꾼 이름이에요. 그래서 전용 84㎡가 34평형으로 불려요.</p></div>
+      </div>
+      <div class="panel area-table">
+        <h3>전용면적 → 평수, 통상 부르는 평형</h3>
+        <p>전용 평수는 정확히 0.3025를 곱해 계산했어요. 평형 이름은 공급면적 기준이라 단지마다 조금씩 달라요.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">전용면적</th><th scope="col">전용 평수(정확)</th><th scope="col">흔히 부르는 평형</th><th scope="col">공급면적 기준으로는</th></tr></thead>
+            <tbody>
+              <tr><td><b>59㎡</b></td><td><b>17.85평</b></td><td class="tp">25평형</td><td>공급면적 약 25평</td></tr>
+              <tr><td><b>74㎡</b></td><td><b>22.39평</b></td><td class="tp">30평형</td><td>공급면적 약 30평</td></tr>
+              <tr><td><b>84㎡</b></td><td><b>25.41평</b></td><td class="tp">34평형</td><td>공급면적 약 34평</td></tr>
+              <tr><td><b>114㎡</b></td><td><b>34.49평</b></td><td class="tp">45평형</td><td>공급면적 약 45평</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 03 환산 공식 -->
+  <section class="sec" id="formulas">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>자주 쓰는 환산 공식 한눈에</h2></div>
+      <p class="sec-desc">이 변환기가 쓰는 <b>정확한 계수</b>예요. 어림값이 기준값과 다를 때 확인해 보세요.</p>
+      <div class="formula-grid">
+        <div class="panel formula-card"><h3><i></i>평 ↔ ㎡ (넓이)</h3><p><code>평 × 400/121 = ㎡</code> · <code>㎡ × 0.3025 = 평</code><br>1평 = 3.3058㎡, 1㎡ = 0.3025평 · 25평 = 82.64㎡ · 84㎡ = 25.41평</p></div>
+        <div class="panel formula-card"><h3><i></i>가로 × 세로 · 평당 가격</h3><p><code>가로(m) × 세로(m) = ㎡</code> → <code>㎡ × 0.3025 = 평</code><br><code>총액 ÷ 평수 = 평당 가격</code> · <code>평당 가격 × 0.3025 = ㎡당 가격</code></p></div>
+        <div class="panel formula-card"><h3><i></i>길이 — 해외직구</h3><p><code>1 inch = 2.54cm</code> · <code>1 ft = 30.48cm</code> · <code>1 yd = 91.44cm</code><br>180cm = 70.866in = 5.9055ft</p></div>
+        <div class="panel formula-card"><h3><i></i>무게 — 해외직구·택배</h3><p><code>1 oz = 28.3495g</code> · <code>1 lb = 453.592g</code> · 1kg = 2.2046lb<br>1oz와 1lb를 구분하면 배송비·중량 계산이 정확해져요.</p></div>
+        <div class="panel formula-card"><h3><i></i>온도 — 에어프라이어·오븐</h3><p><code>°F = °C × 9/5 + 32</code> · <code>°C = (°F − 32) × 5/9</code><br>180°C = 356°F · 200°C = 392°F · 36.5°C = 97.7°F</p></div>
+        <div class="panel formula-card"><h3><i></i>부피 — 요리·베이킹</h3><p>한국 컵 <code>200mL</code> · 미국 컵 <code>240mL</code> · 미국 fl oz <code>29.5735mL</code><br>큰술 <code>15mL</code> · 작은술 <code>5mL</code> · 1L = 1,000mL</p></div>
+        <div class="panel formula-card"><h3><i></i>금 — 돈·냥</h3><p><code>1돈 = 3.75g</code> · <code>1냥 = 37.5g</code> (10돈)<br>국제 금 시세의 트로이 온스(31.1035g)는 일반 온스(28.3495g)와 달라요.</p></div>
+        <div class="panel formula-card"><h3><i></i>고기·채소 — 근</h3><p>고기·정육 <code>1근 = 600g</code> · 과일·채소 <code>1근 = 375g</code><br>정육점 삼겹살 한 근은 600g, 시장 채소 한 근은 375g이에요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">FAQ</span><h2>자주 묻는 질문</h2></div>
+      <div class="faq-list" id="faqList">
+        <details class="faq-item"><summary><span class="faq-q">1평은 정확히 몇 ㎡인가요?</span></summary><div class="faq-a"><p>1평은 400/121㎡로 약 3.3058㎡예요. 한 변이 6자(약 1.818m)인 정사각형의 넓이이고, 거꾸로 1㎡는 121/400평인 0.3025평으로 딱 떨어져요. 그래서 ㎡를 평으로 바꿀 때는 3.3으로 나누는 어림보다 0.3025를 곱하는 편이 정확해요. 예를 들어 84㎡는 25.41평, 59㎡는 17.85평이에요.</p></div></details>
+        <details class="faq-item"><summary><span class="faq-q">아파트 84㎡는 왜 34평형이라고 부르나요?</span></summary><div class="faq-a"><p>아파트 평형 이름은 전용면적이 아니라 공급면적(전용면적 + 주거공용면적)을 기준으로 붙여요. 전용면적 84㎡는 25.41평이고, 복도·계단·엘리베이터 같은 주거공용면적을 더한 공급면적이 약 34평이어서 흔히 34평형이라고 불러요. 59㎡는 25평형, 74㎡는 30평형, 114㎡는 45평형으로 부르며 실제 공급면적은 단지마다 조금씩 달라요.</p></div></details>
+        <details class="faq-item"><summary><span class="faq-q">평수 계산을 빠르게 암산하려면?</span></summary><div class="faq-a"><p>㎡에 0.3025를 곱하면 정확한 평수가 나와요. 빠르게 어림하려면 ㎡를 3.3으로 나누면 되는데, 3.3이 실제 1평(3.3058㎡)보다 작아서 계산 결과가 약 0.2% 크게 나와요. 반대로 평을 ㎡로 바꿀 때는 평수에 3.3을 곱하면 어림값이 되고, 정확히는 400/121을 곱해요. 예를 들어 25평은 25 × 400/121 = 82.64㎡이고, 84㎡는 84 × 0.3025 = 25.41평이에요.</p></div></details>
+        <details class="faq-item"><summary><span class="faq-q">가로와 세로 길이로 평수를 구하려면?</span></summary><div class="faq-a"><p>가로(m)와 세로(m)를 곱하면 ㎡가 나오고, 여기에 0.3025를 곱하면 평수가 돼요. 예를 들어 가로 5m, 세로 6m인 방은 30㎡이고 30 × 0.3025 = 9.08평이에요. 변환기 탭 1의 ‘가로 × 세로’에 두 길이를 넣으면 ㎡와 평이 바로 계산돼요.</p></div></details>
+        <details class="faq-item"><summary><span class="faq-q">평당 가격은 어떻게 계산하나요?</span></summary><div class="faq-a"><p>평당 가격은 총 금액을 평수로 나눈 값이에요. 예를 들어 매매가 5억 원인 25평 아파트는 500,000,000 ÷ 25 = 20,000,000원으로 평당 2,000만 원이에요. ㎡당 가격은 총 금액을 ㎡로 나누면 되고, 평당 가격에 0.3025를 곱한 값과 같아요. 위 예시에서는 ㎡당 6,050,000원이에요.</p></div></details>
+        <details class="faq-item"><summary><span class="faq-q">고기 1근과 과일·채소 1근은 왜 다른가요?</span></summary><div class="faq-a"><p>고기·정육 1근은 600g이지만 과일·채소 1근은 375g이에요. 1근을 16냥으로 계산한 고기·한약재 기준과, 1관(3,750g)을 10등분한 375g으로 계산해 온 과일·채소 기준이 함께 쓰이기 때문이에요. 정육점에서 삼겹살 한 근을 주문하면 600g, 시장에서 채소 한 근을 사면 375g으로 계산해요.</p></div></details>
+        <details class="faq-item"><summary><span class="faq-q">금 1돈과 1냥은 몇 그램인가요?</span></summary><div class="faq-a"><p>금·은 같은 귀금속에서 1돈은 3.75g, 1냥은 37.5g이에요. 1냥이 10돈이기 때문에 1냥 = 37.5g으로 계산해요. 해외 금 시세는 트로이 온스(31.1035g)를 쓰기 때문에 일반 온스(28.3495g)와 구분해야 해요.</p></div></details>
+        <details class="faq-item"><summary><span class="faq-q">컵·큰술·온스 같은 요리 단위는 몇 mL인가요?</span></summary><div class="faq-a"><p>한국 기준 컵은 200mL, 미국 기준 컵은 240mL로 달라요. 큰술은 15mL, 작은술은 5mL이고, 미국 액량온스(fl oz)는 약 29.5735mL예요. 해외 레시피를 볼 때는 컵이 한국식인지 미국식인지, 액량온스인지 무게 단위 온스(28.3495g)인지 꼭 확인하세요.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 근거 -->
+  <section class="sec" id="sources">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">근거</span><h2>환산 기준을 확인한 자료</h2></div>
+      <p class="sec-desc">확인일 <b>2027-01-02</b> · 평·근·돈은 지금은 법정단위가 아닌 관습 단위라, 공식 자료에 적힌 환산값을 기준으로 계산해요.</p>
+      <ol class="src-list">
+        <li><a href="https://www.kriss.re.kr/menu.es?mid=a10302070000" target="_blank" rel="noopener">한국표준과학연구원 — 단위와 환산 (척관법 단위의 환산)</a><span class="src-date">확인 2027-01-02</span><span>1평 = 400/121㎡, 1근 = 600g, 1관 = 3,750g, 1돈 = 3.75g</span></li>
+        <li><a href="https://kats.go.kr/content.do?cmsid=78" target="_blank" rel="noopener">국가기술표준원 — 법정계량 법정단위 FAQ</a><span class="src-date">확인 2027-01-02</span><span>비법정단위 환산: 1평 ≒ 3.3058㎡, 1근 = 600g, 1파운드 = 453g, 1온스 = 28.349g, 1돈 = 3.75g(1냥 = 10돈)</span></li>
+        <li><a href="https://www.dongascience.com/ko/news/2323" target="_blank" rel="noopener">동아사이언스 — 고기 한 근과 야채 한 근의 무게가 다르다?!</a><span class="src-date">확인 2027-01-02</span><span>고기 1근 = 600g, 야채(과일·채소) 1근 = 375g의 유래</span></li>
+      </ol>
+      <div class="warn-banner">이 변환기는 <b>참고용 계산 도구</b>예요. 계약·거래처럼 정확한 금액이 걸린 일에는 계약서에 적힌 ㎡와 법정단위를 기준으로 확인하세요. 평·근·돈·냥은 법정단위가 아니어서 공식 거래에는 ㎡·g·kg·mL를 써요.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="foot-brand">평수·만능 생활 단위 변환기</p>
+    <p>확인일 2027-01-02 · <b>참고용 계산 도구</b>예요. 1평 = 400/121㎡, 1㎡ = 0.3025평의 정확한 환산 계수를 사용하며, 입력값은 브라우저에서만 계산되고 서버로 전송·저장되지 않아요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       환산 계수 (정확값)
+       ============================================================ */
+    var K = {
+      PYEONG_SQM: 400 / 121,          // 1평 = 400/121 ㎡ (≈ 3.305785124)
+      SQM_PYEONG: 121 / 400,          // 1㎡ = 0.3025평
+      CM_PER_INCH: 2.54,
+      CM_PER_FT: 30.48,
+      CM_PER_YD: 91.44,
+      G_PER_OZ: 28.349523125,
+      G_PER_LB: 453.59237,
+      ML_PER_FLOZ_US: 29.5735295625,
+      CUP_KR_ML: 200,
+      CUP_US_ML: 240,
+      TBSP_ML: 15,
+      TSP_ML: 5,
+      DON_G: 3.75,
+      NYANG_G: 37.5,
+      GEUN_MEAT_G: 600,
+      GEUN_PRODUCE_G: 375
+    };
+
+    var LENGTH_UNITS = [
+      { key: 'cm', label: 'cm', toCm: 1 },
+      { key: 'm', label: 'm', toCm: 100 },
+      { key: 'mm', label: 'mm', toCm: 0.1 },
+      { key: 'inch', label: 'inch', toCm: 2.54 },
+      { key: 'ft', label: 'ft', toCm: 30.48 },
+      { key: 'yd', label: 'yd', toCm: 91.44 }
+    ];
+    var WEIGHT_UNITS = [
+      { key: 'g', label: 'g', toG: 1 },
+      { key: 'kg', label: 'kg', toG: 1000 },
+      { key: 'oz', label: 'oz', toG: 28.349523125 },
+      { key: 'lb', label: 'lb', toG: 453.59237 }
+    ];
+    var VOLUME_UNITS = [
+      { key: 'ml', label: 'mL', toMl: 1 },
+      { key: 'l', label: 'L', toMl: 1000 },
+      { key: 'floz', label: 'fl oz(미국)', toMl: 29.5735295625 },
+      { key: 'cupkr', label: '컵(한국 200mL)', toMl: 200 },
+      { key: 'cupus', label: '컵(미국 240mL)', toMl: 240 },
+      { key: 'tbsp', label: '큰술', toMl: 15 },
+      { key: 'tsp', label: '작은술', toMl: 5 }
+    ];
+    var GOLD_UNITS = [
+      { key: 'g', label: 'g', toG: 1 },
+      { key: 'don', label: '돈', toG: 3.75 },
+      { key: 'nyang', label: '냥', toG: 37.5 }
+    ];
+
+    var PRESETS = [59, 74, 84, 114, 19.8];
+    var PYEONG_TABLE = [5, 6, 7, 8, 10, 12, 15, 18, 20, 24, 25, 30, 34, 40, 50, 60];
+    var TABS = ['area', 'length', 'temp', 'korean'];
+
+    var LIMITS = {
+      area: { min: 0, max: 1000000 },
+      dim: { min: 0, max: 1000 },
+      price: { min: 0, max: 1000000000000 },
+      priceArea: { min: 0.0001, max: 1000000 },
+      length: { min: 0, max: 1000000000 },
+      weight: { min: 0, max: 1000000000 },
+      tempC: { min: -273.15, max: 1000 },
+      tempF: { min: -459.67, max: 1832 },
+      volume: { min: 0, max: 10000000 },
+      gold: { min: 0, max: 1000000000 },
+      meat: { min: 0, max: 1000000 }
+    };
+
+    var DEFAULT_STATE = {
+      tab: 'area',
+      pyeong: 25,
+      width: 5,
+      height: 5,
+      price: 500000000,
+      priceArea: 25,
+      priceUnit: 'pyeong',
+      lenCm: 100,
+      lenActive: 'cm',
+      wtG: 1000,
+      wtActive: 'kg',
+      tempC: 180,
+      volMl: 200,
+      volActive: 'ml',
+      goldG: 3.75,
+      goldActive: 'g',
+      meatVal: 1,
+      meatUnit: 'geun',
+      meatType: 'meat'
+    };
+
+    var MSG = {
+      area: '0 ~ 1,000,000 사이의 숫자로 입력해 주세요.',
+      rect: '가로와 세로를 0 ~ 1,000m 사이의 숫자로 입력해 주세요.',
+      price: '금액은 0 ~ 1조 원 사이의 숫자로 입력해 주세요.',
+      priceArea: '면적은 0보다 크고 1,000,000 이하인 숫자로 입력해 주세요.',
+      length: '0 ~ 1,000,000,000 사이의 숫자로 입력해 주세요.',
+      weight: '0 ~ 1,000,000,000 사이의 숫자로 입력해 주세요.',
+      tempC: '섭씨는 -273.15 ~ 1,000°C 사이의 숫자로 입력해 주세요.',
+      tempF: '화씨는 -459.67 ~ 1,832°F 사이의 숫자로 입력해 주세요.',
+      volume: '0 ~ 10,000,000 사이의 숫자로 입력해 주세요.',
+      gold: '0 ~ 1,000,000,000 사이의 숫자로 입력해 주세요.',
+      meat: '0 ~ 1,000,000 사이의 숫자로 입력해 주세요.'
+    };
+
+    /* ============================================================
+       숫자 서식 · 반올림
+       ============================================================ */
+    function roundTo(v, d) {
+      var f = Math.pow(10, d);
+      var r = (v < 0 ? -1 : 1) * Math.floor(Math.abs(v) * f + 0.5 + 1e-9) / f;
+      return r === 0 ? 0 : r;
+    }
+    function roundHalfUp(v) {
+      return (v < 0 ? -1 : 1) * Math.floor(Math.abs(v) + 0.5 + 1e-9);
+    }
+    function fmtFixed(v, d) {
+      if (v === null || v === undefined || !isFinite(v)) return '';
+      var s = roundTo(v, d).toFixed(d);
+      return s === '-0' || /^-0\.0+$/.test(s) ? s.replace('-', '') : s;
+    }
+    function fmtNum(v, d) {
+      if (v === null || v === undefined || !isFinite(v)) return '';
+      var r = roundTo(v, d);
+      var s = r.toFixed(d);
+      if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+      if (s === '-0') s = '0';
+      if (r === 0 && v !== 0) {
+        var t = Number(v.toPrecision(4));
+        s = String(t);
+      }
+      return s;
+    }
+    function plainNum(v, d) {
+      var s = roundTo(v, d).toFixed(d);
+      if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+      return s === '-0' ? '0' : s;
+    }
+    function fmtInt(n) {
+      var v = roundHalfUp(n);
+      var s = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return (v < 0 ? '-' : '') + s;
+    }
+    function fmtWon(n) { return fmtInt(n) + '원'; }
+    function fmtKoreanWon(n) {
+      var v = Math.abs(roundHalfUp(n));
+      if (v === 0) return '0원';
+      var eok = Math.floor(v / 100000000), man = Math.floor((v % 100000000) / 10000), won = v % 10000;
+      var out = [];
+      if (eok) out.push(fmtInt(eok) + '억');
+      if (man) out.push(fmtInt(man) + '만');
+      if (won) out.push(fmtInt(won) + '원'); else out.push('원');
+      return out.join(' ');
+    }
+
+    /* ============================================================
+       계산 함수
+       ============================================================ */
+    function toSqm(pyeong) { return pyeong * K.PYEONG_SQM; }
+    function toPyeong(sqm) { return sqm * K.SQM_PYEONG; }
+
+    function areaModel(pyeong) {
+      var sqm = toSqm(pyeong);
+      var side = Math.sqrt(Math.max(0, sqm));
+      var pL = fmtNum(pyeong, 2), sL = fmtNum(sqm, 2), sideL = fmtNum(side, 2);
+      return {
+        pyeong: pyeong, sqm: sqm, side: side,
+        pyeongLabel: pL, sqmLabel: sL, sideLabel: sideL,
+        summary: pL + '평 = ' + sL + '㎡ · 한 변이 약 ' + sideL + 'm인 정사각형'
+      };
+    }
+    function rectModel(w, h) {
+      var sqm = w * h;
+      var pyeong = toPyeong(sqm);
+      var wL = fmtNum(w, 2), hL = fmtNum(h, 2), sL = fmtNum(sqm, 2), pL = fmtNum(pyeong, 2);
+      return {
+        sqm: sqm, pyeong: pyeong,
+        sqmLabel: sL + '㎡', pyeongLabel: pL + '평',
+        text: wL + 'm × ' + hL + 'm = ' + sL + '㎡ = ' + pL + '평'
+      };
+    }
+    function priceModel(price, area, unit) {
+      var pyeong = unit === 'sqm' ? toPyeong(area) : area;
+      var sqm = toSqm(pyeong);
+      var perP = roundHalfUp(price / pyeong);
+      var perS = roundHalfUp(price / sqm);
+      return {
+        pyeong: pyeong, sqm: sqm,
+        perPyeong: perP, perSqm: perS,
+        perPyeongKorean: fmtKoreanWon(perP), perPyeongWon: fmtWon(perP),
+        perSqmKorean: fmtKoreanWon(perS), perSqmWon: fmtWon(perS),
+        areaEq: fmtNum(pyeong, 2) + '평 = ' + fmtNum(sqm, 2) + '㎡',
+        totalLabel: fmtKoreanWon(price)
+      };
+    }
+    function cToF(c) { return c * 9 / 5 + 32; }
+    function fToC(f) { return (f - 32) * 5 / 9; }
+
+    function unitByKey(units, key) {
+      for (var i = 0; i < units.length; i++) if (units[i].key === key) return units[i];
+      return null;
+    }
+    function convertWith(units, factorKey, fromKey, toKey, value) {
+      var from = unitByKey(units, fromKey), to = unitByKey(units, toKey);
+      if (!from || !to) return NaN;
+      return value * from[factorKey] / to[factorKey];
+    }
+    function convertLength(v, from, to) { return convertWith(LENGTH_UNITS, 'toCm', from, to, v); }
+    function convertWeight(v, from, to) { return convertWith(WEIGHT_UNITS, 'toG', from, to, v); }
+    function convertVolume(v, from, to) { return convertWith(VOLUME_UNITS, 'toMl', from, to, v); }
+    function convertGold(v, from, to) { return convertWith(GOLD_UNITS, 'toG', from, to, v); }
+
+    function meatModel(val, unit, type) {
+      var isProduce = type === 'produce';
+      var factor = isProduce ? K.GEUN_PRODUCE_G : K.GEUN_MEAT_G;
+      var other = isProduce ? K.GEUN_MEAT_G : K.GEUN_PRODUCE_G;
+      var grams = unit === 'g' ? val : val * factor;
+      var geun = grams / factor;
+      var otherGeun = grams / other;
+      var typeName = isProduce ? '과일·채소' : '고기·정육';
+      var otherName = isProduce ? '고기·정육' : '과일·채소';
+      var gL = fmtNum(grams, 2), kgL = fmtNum(grams / 1000, 3);
+      var primary = unit === 'g'
+        ? gL + 'g = ' + typeName + ' ' + fmtNum(geun, 4) + '근 (' + kgL + 'kg)'
+        : typeName + ' ' + fmtNum(val, 4) + '근 = ' + gL + 'g (' + kgL + 'kg)';
+      var secondary = otherName + ' 기준 1근(' + other + 'g)으로 보면 ' + fmtNum(otherGeun, 4) + '근이에요.';
+      return { grams: grams, geun: geun, otherGeun: otherGeun, primary: primary, secondary: secondary };
+    }
+
+    function pyeongTableRows() {
+      return PYEONG_TABLE.map(function (p) {
+        var sqm = toSqm(p);
+        return { pyeong: p, sqm: sqm, sqmLabel: fmtFixed(sqm, 2) + '㎡', copy: p + '평 = ' + fmtFixed(sqm, 2) + '㎡' };
+      });
+    }
+
+    /* ============================================================
+       상태 · DOM
+       ============================================================ */
+    var state = {};
+    Object.keys(DEFAULT_STATE).forEach(function (k) { state[k] = DEFAULT_STATE[k]; });
+    var valid = { area: true, rect: true, price: true, length: true, weight: true, temp: true, volume: true, gold: true, meat: true };
+
+    function $(id) { return document.getElementById(id); }
+    function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
+    function setInvalid(el, bad) { if (!el) return; if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
+
+    function parseInput(el) {
+      var raw = String(el.value == null ? '' : el.value).replace(/,/g, '').trim();
+      if (raw === '') return { ok: false, empty: true };
+      if (!/^-?\d+(\.\d+)?$/.test(raw)) return { ok: false, empty: false };
+      var v = Number(raw);
+      if (!isFinite(v)) return { ok: false, empty: false };
+      return { ok: true, value: v };
+    }
+    function inRange(v, lim) { return isFinite(v) && v >= lim.min && v <= lim.max; }
+
+    /* ============================================================
+       탭
+       ============================================================ */
+    function setTab(key, opts) {
+      if (TABS.indexOf(key) < 0) key = 'area';
+      state.tab = key;
+      TABS.forEach(function (k) {
+        var btn = $('tab-' + k), panel = $('panel-' + k);
+        var sel = k === key;
+        if (btn) {
+          btn.setAttribute('aria-selected', sel ? 'true' : 'false');
+          btn.tabIndex = sel ? 0 : -1;
+        }
+        if (panel) { if (sel) panel.classList.remove('hidden'); else panel.classList.add('hidden'); }
+      });
+      if (!opts || !opts.silent) syncUrl();
+    }
+
+    /* ============================================================
+       탭 1 — 평수 ↔ ㎡
+       ============================================================ */
+    function updatePresetHighlight() {
+      var sqm = toSqm(state.pyeong);
+      var btns = document.querySelectorAll('#presetRow .preset');
+      for (var i = 0; i < btns.length; i++) {
+        var p = Number(btns[i].getAttribute('data-sqm'));
+        if (Math.abs(sqm - p) < 0.005) btns[i].classList.add('is-active');
+        else btns[i].classList.remove('is-active');
+      }
+    }
+    function renderAreaSummary() {
+      var sum = $('areaSummary');
+      if (valid.area) {
+        sum.textContent = areaModel(state.pyeong).summary;
+        sum.classList.remove('is-invalid');
+      } else {
+        sum.textContent = '—';
+        sum.classList.add('is-invalid');
+      }
+      updatePresetHighlight();
+    }
+    function onPyeongInput() {
+      var el = $('pyeongInput');
+      var p = parseInput(el);
+      if (!p.ok || !inRange(p.value, LIMITS.area)) {
+        valid.area = false; setInvalid(el, true);
+        setText('areaMsg', MSG.area);
+        $('sqmInput').value = '';
+        renderAreaSummary();
+        return;
+      }
+      valid.area = true; setInvalid(el, false); setText('areaMsg', '');
+      state.pyeong = p.value;
+      $('sqmInput').value = fmtNum(toSqm(p.value), 2);
+      renderAreaSummary();
+      syncUrl();
+    }
+    function onSqmInput() {
+      var el = $('sqmInput');
+      var s = parseInput(el);
+      if (!s.ok || !inRange(s.value, LIMITS.area)) {
+        valid.area = false; setInvalid(el, true);
+        setText('areaMsg', MSG.area);
+        $('pyeongInput').value = '';
+        renderAreaSummary();
+        return;
+      }
+      valid.area = true; setInvalid(el, false); setText('areaMsg', '');
+      state.pyeong = toPyeong(s.value);
+      $('pyeongInput').value = fmtNum(state.pyeong, 2);
+      renderAreaSummary();
+      syncUrl();
+    }
+    function renderRect() {
+      if (valid.rect) {
+        var m = rectModel(state.width, state.height);
+        setText('rectSqm', m.sqmLabel);
+        setText('rectPyeong', m.pyeongLabel);
+        setText('rectText', m.text);
+        setText('rectMsg', '');
+      } else {
+        setText('rectSqm', '—');
+        setText('rectPyeong', '—');
+        setText('rectText', '—');
+      }
+    }
+    function onRectInput() {
+      var wEl = $('widthInput'), hEl = $('heightInput');
+      var w = parseInput(wEl), h = parseInput(hEl);
+      var okW = w.ok && inRange(w.value, LIMITS.dim);
+      var okH = h.ok && inRange(h.value, LIMITS.dim);
+      setInvalid(wEl, !okW); setInvalid(hEl, !okH);
+      if (!okW || !okH) {
+        valid.rect = false;
+        setText('rectMsg', MSG.rect);
+        renderRect();
+        return;
+      }
+      valid.rect = true;
+      state.width = w.value; state.height = h.value;
+      renderRect();
+      syncUrl();
+    }
+
+    /* ---------- 평당 가격 ---------- */
+    function renderPrice() {
+      if (!valid.price) {
+        setText('pricePerPyeong', '—'); setText('pricePerPyeongSub', '—');
+        setText('pricePerSqm', '—'); setText('pricePerSqmSub', '—');
+        setText('priceAreaEq', '—'); setText('priceTotalSub', '—');
+        return;
+      }
+      var m = priceModel(state.price, state.priceArea, state.priceUnit);
+      setText('pricePerPyeong', m.perPyeongKorean);
+      setText('pricePerPyeongSub', m.perPyeongWon + ' / 평');
+      setText('pricePerSqm', m.perSqmKorean);
+      setText('pricePerSqmSub', m.perSqmWon + ' / ㎡');
+      setText('priceAreaEq', m.areaEq);
+      setText('priceTotalSub', '총 ' + m.totalLabel + ' 기준');
+    }
+    function onPriceInput() {
+      var el = $('priceInput');
+      var p = parseInput(el);
+      if (!p.ok || !inRange(p.value, LIMITS.price)) {
+        valid.price = false; setInvalid(el, true);
+        setText('priceMsg', MSG.price);
+        renderPrice();
+        return;
+      }
+      state.price = p.value;
+      valid.price = true; setInvalid(el, false);
+      setText('priceMsg', '');
+      renderPrice();
+      syncUrl();
+    }
+    function onPriceAreaInput() {
+      var el = $('priceAreaInput');
+      var a = parseInput(el);
+      if (!a.ok || !inRange(a.value, LIMITS.priceArea)) {
+        valid.price = false; setInvalid(el, true);
+        setText('priceMsg', MSG.priceArea);
+        renderPrice();
+        return;
+      }
+      state.priceArea = a.value;
+      valid.price = true; setInvalid(el, false);
+      setText('priceMsg', '');
+      renderPrice();
+      syncUrl();
+    }
+    function setPriceUnit(unit, opts) {
+      state.priceUnit = unit === 'sqm' ? 'sqm' : 'pyeong';
+      $('priceUnitPyeong').setAttribute('aria-pressed', state.priceUnit === 'pyeong' ? 'true' : 'false');
+      $('priceUnitSqm').setAttribute('aria-pressed', state.priceUnit === 'sqm' ? 'true' : 'false');
+      setText('priceAreaUnit', state.priceUnit === 'sqm' ? '㎡' : '평');
+      renderPrice();
+      if (!opts || !opts.silent) syncUrl();
+    }
+
+    /* ============================================================
+       탭 2 — 길이 · 무게
+       ============================================================ */
+    function fillGroup(selector, units, factorKey, canonical, activeKey, dec) {
+      var inputs = document.querySelectorAll(selector);
+      for (var i = 0; i < inputs.length; i++) {
+        var u = unitByKey(units, inputs[i].getAttribute('data-unit'));
+        if (!u) continue;
+        if (u.key === activeKey) continue;
+        inputs[i].value = fmtNum(canonical / u[factorKey], dec);
+      }
+    }
+    function onUnitGroupInput(el, selector, units, factorKey, lim, msgId, msgKey, stateKey, activeKey, dec, validKey) {
+      var u = unitByKey(units, el.getAttribute('data-unit'));
+      if (!u) return;
+      var p = parseInput(el);
+      if (!p.ok || !inRange(p.value, lim)) {
+        valid[validKey] = false;
+        setInvalid(el, true);
+        var inputs = document.querySelectorAll(selector);
+        for (var i = 0; i < inputs.length; i++) if (inputs[i] !== el) inputs[i].value = '';
+        setText(msgId, MSG[msgKey]);
+        return;
+      }
+      valid[validKey] = true;
+      setInvalid(el, false);
+      setText(msgId, '');
+      state[stateKey] = p.value * u[factorKey];
+      state[activeKey] = u.key;
+      fillGroup(selector, units, factorKey, state[stateKey], u.key, dec);
+      syncUrl();
+    }
+
+    /* ============================================================
+       탭 3 — 온도
+       ============================================================ */
+    function onTempCInput() {
+      var el = $('temp-c');
+      var p = parseInput(el);
+      if (!p.ok || !inRange(p.value, LIMITS.tempC)) {
+        valid.temp = false; setInvalid(el, true);
+        setText('tempMsg', MSG.tempC);
+        $('temp-f').value = '';
+        return;
+      }
+      valid.temp = true; setInvalid(el, false); setText('tempMsg', '');
+      state.tempC = p.value;
+      $('temp-f').value = fmtNum(cToF(p.value), 1);
+      syncUrl();
+    }
+    function onTempFInput() {
+      var el = $('temp-f');
+      var p = parseInput(el);
+      if (!p.ok || !inRange(p.value, LIMITS.tempF)) {
+        valid.temp = false; setInvalid(el, true);
+        setText('tempMsg', MSG.tempF);
+        $('temp-c').value = '';
+        return;
+      }
+      valid.temp = true; setInvalid(el, false); setText('tempMsg', '');
+      state.tempC = fToC(p.value);
+      $('temp-c').value = fmtNum(state.tempC, 1);
+      syncUrl();
+    }
+    function setTempC(c, opts) {
+      state.tempC = c;
+      valid.temp = true;
+      setInvalid($('temp-c'), false); setInvalid($('temp-f'), false);
+      setText('tempMsg', '');
+      $('temp-c').value = fmtNum(c, 1);
+      $('temp-f').value = fmtNum(cToF(c), 1);
+      if (!opts || !opts.silent) syncUrl();
+    }
+
+    /* ============================================================
+       탭 4 — 금(돈·냥) · 근 · 참고표
+       ============================================================ */
+    function renderMeat() {
+      $('meatUnitGeun').setAttribute('aria-pressed', state.meatUnit === 'geun' ? 'true' : 'false');
+      $('meatUnitG').setAttribute('aria-pressed', state.meatUnit === 'g' ? 'true' : 'false');
+      $('meatTypeMeat').setAttribute('aria-pressed', state.meatType === 'meat' ? 'true' : 'false');
+      $('meatTypeProduce').setAttribute('aria-pressed', state.meatType === 'produce' ? 'true' : 'false');
+      if (!valid.meat) {
+        setText('meatOut', '—'); setText('meatOutSub', '—');
+        return;
+      }
+      var m = meatModel(state.meatVal, state.meatUnit, state.meatType);
+      setText('meatOut', m.primary);
+      setText('meatOutSub', m.secondary);
+    }
+    function onMeatInput() {
+      var el = $('meatVal');
+      var p = parseInput(el);
+      if (!p.ok || !inRange(p.value, LIMITS.meat)) {
+        valid.meat = false; setInvalid(el, true);
+        setText('meatMsg', MSG.meat);
+        renderMeat();
+        return;
+      }
+      valid.meat = true; setInvalid(el, false); setText('meatMsg', '');
+      state.meatVal = p.value;
+      renderMeat();
+      syncUrl();
+    }
+    function setMeatOption(key, value, opts) {
+      state[key] = value;
+      renderMeat();
+      if (!opts || !opts.silent) syncUrl();
+    }
+
+    /* ============================================================
+       공유 · 요약 · 복사
+       ============================================================ */
+    function createSummary() {
+      var lines = ['평수·만능 생활 단위 변환기 결과'];
+      if (valid.area) {
+        var a = areaModel(state.pyeong);
+        lines.push('· 평수: ' + a.pyeongLabel + '평 = ' + a.sqmLabel + '㎡ (한 변 약 ' + a.sideLabel + 'm 정사각형)');
+      } else lines.push('· 평수: —');
+      if (valid.rect) {
+        lines.push('· 가로×세로: ' + rectModel(state.width, state.height).text);
+      } else lines.push('· 가로×세로: —');
+      if (valid.price) {
+        var pm = priceModel(state.price, state.priceArea, state.priceUnit);
+        lines.push('· 평당 가격: ' + pm.totalLabel + ' ÷ ' + fmtNum(pm.pyeong, 2) + '평 → 평당 ' + pm.perPyeongKorean + ' (' + pm.perPyeongWon + ') · ㎡당 ' + pm.perSqmKorean + ' (' + pm.perSqmWon + ')');
+      } else lines.push('· 평당 가격: —');
+      lines.push('· 길이: ' + fmtNum(state.lenCm, 4) + 'cm = ' + fmtNum(state.lenCm / 100, 4) + 'm = ' + fmtNum(state.lenCm * 10, 4) + 'mm = ' + fmtNum(state.lenCm / K.CM_PER_INCH, 4) + 'inch = ' + fmtNum(state.lenCm / K.CM_PER_FT, 4) + 'ft = ' + fmtNum(state.lenCm / K.CM_PER_YD, 4) + 'yd');
+      lines.push('· 무게: ' + fmtNum(state.wtG, 4) + 'g = ' + fmtNum(state.wtG / 1000, 4) + 'kg = ' + fmtNum(state.wtG / K.G_PER_OZ, 4) + 'oz = ' + fmtNum(state.wtG / K.G_PER_LB, 4) + 'lb');
+      lines.push('· 온도: ' + fmtNum(state.tempC, 1) + '°C = ' + fmtNum(cToF(state.tempC), 1) + '°F');
+      lines.push('· 부피: ' + fmtNum(state.volMl, 4) + 'mL = ' + fmtNum(state.volMl / 1000, 4) + 'L = ' + fmtNum(state.volMl / K.ML_PER_FLOZ_US, 4) + 'fl oz = ' + fmtNum(state.volMl / K.CUP_KR_ML, 4) + '컵(한국 200mL) = ' + fmtNum(state.volMl / K.CUP_US_ML, 4) + '컵(미국 240mL) = ' + fmtNum(state.volMl / K.TBSP_ML, 4) + '큰술 = ' + fmtNum(state.volMl / K.TSP_ML, 4) + '작은술');
+      lines.push('· 금: ' + fmtNum(state.goldG, 4) + 'g = ' + fmtNum(state.goldG / K.DON_G, 4) + '돈 = ' + fmtNum(state.goldG / K.NYANG_G, 4) + '냥');
+      if (valid.meat) {
+        var mm = meatModel(state.meatVal, state.meatUnit, state.meatType);
+        lines.push('· 근: ' + mm.primary + ' / ' + mm.secondary);
+      } else lines.push('· 근: —');
+      lines.push('※ 1평 = 400/121㎡ 정확 환산 · 참고용 · 브라우저에서만 계산');
+      return lines.join('\n');
+    }
+
+    function activeAmount(units, factorKey, canonical, activeKey) {
+      var u = unitByKey(units, activeKey) || units[0];
+      return canonical / u[factorKey];
+    }
+    function buildQS() {
+      var parts = [];
+      function add(k, v) { parts.push(k + '=' + encodeURIComponent(v)); }
+      add('t', state.tab);
+      add('py', plainNum(state.pyeong, 6));
+      add('w', plainNum(state.width, 4));
+      add('h', plainNum(state.height, 4));
+      add('pr', String(roundHalfUp(state.price)));
+      add('pa', plainNum(state.priceArea, 4));
+      add('pu', state.priceUnit);
+      add('l', plainNum(activeAmount(LENGTH_UNITS, 'toCm', state.lenCm, state.lenActive), 6));
+      add('lu', state.lenActive);
+      add('wt', plainNum(activeAmount(WEIGHT_UNITS, 'toG', state.wtG, state.wtActive), 6));
+      add('wu', state.wtActive);
+      add('tc', plainNum(state.tempC, 4));
+      add('v', plainNum(activeAmount(VOLUME_UNITS, 'toMl', state.volMl, state.volActive), 6));
+      add('vu', state.volActive);
+      add('g', plainNum(activeAmount(GOLD_UNITS, 'toG', state.goldG, state.goldActive), 6));
+      add('gu', state.goldActive);
+      add('m', plainNum(state.meatVal, 6));
+      add('mu', state.meatUnit);
+      add('mk', state.meatType);
+      return parts.join('&');
+    }
+    function buildShareUrl() {
+      var base = String(location.href).split('#')[0].split('?')[0];
+      return base + '?' + buildQS();
+    }
+    function syncUrl() {
+      if (!window.history || !history.replaceState) return;
+      try { history.replaceState(null, '', location.pathname + '?' + buildQS() + (location.hash || '')); } catch (e) {}
+    }
+
+    var toastTimer = null;
+    function toast(msg) {
+      var t = $('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          toast(okMsg);
+        }, function () {
+          if (fallbackCopy(text)) toast(okMsg); else toast('복사가 안 됐어요. 직접 선택해 복사해 주세요.');
+        });
+      } else if (fallbackCopy(text)) toast(okMsg);
+      else toast('복사가 안 됐어요. 직접 선택해 복사해 주세요.');
+    }
+
+    /* ============================================================
+       주소 매개변수 · 초기화
+       ============================================================ */
+    function readParams() {
+      var out = {};
+      try {
+        if (typeof URLSearchParams === 'function') {
+          var sp = new URLSearchParams(location.search || '');
+          sp.forEach(function (v, k) { out[k] = v; });
+        }
+      } catch (e) {}
+      return out;
+    }
+    function numParam(p, key, lim) {
+      var raw = p[key];
+      if (raw === undefined || raw === null) return null;
+      raw = String(raw);
+      if (!/^-?\d+(\.\d+)?$/.test(raw)) return null;
+      var v = Number(raw);
+      if (!inRange(v, lim)) return null;
+      return v;
+    }
+    function setParam(p, key, lim) {
+      if (p[key] === undefined) return null;
+      var v = numParam(p, key, lim);
+      return v;
+    }
+    function strParam(p, key, allowed) {
+      if (p[key] === undefined) return null;
+      var v = String(p[key]);
+      return allowed.indexOf(v) >= 0 ? v : null;
+    }
+    function lenKeys() { return LENGTH_UNITS.map(function (u) { return u.key; }); }
+    function wtKeys() { return WEIGHT_UNITS.map(function (u) { return u.key; }); }
+    function volKeys() { return VOLUME_UNITS.map(function (u) { return u.key; }); }
+    function goldKeys() { return GOLD_UNITS.map(function (u) { return u.key; }); }
+
+    function applyParams() {
+      var p = readParams();
+      var t = strParam(p, 't', TABS); if (t) state.tab = t;
+      var py = setParam(p, 'py', LIMITS.area); if (py !== null) state.pyeong = py;
+      var w = setParam(p, 'w', LIMITS.dim); if (w !== null) state.width = w;
+      var h = setParam(p, 'h', LIMITS.dim); if (h !== null) state.height = h;
+      var pr = setParam(p, 'pr', LIMITS.price); if (pr !== null) state.price = pr;
+      var pa = setParam(p, 'pa', LIMITS.priceArea); if (pa !== null) state.priceArea = pa;
+      var pu = strParam(p, 'pu', ['pyeong', 'sqm']); if (pu) state.priceUnit = pu;
+      var lu = strParam(p, 'lu', lenKeys()); if (lu) state.lenActive = lu;
+      var l = setParam(p, 'l', LIMITS.length); if (l !== null) state.lenCm = l * unitByKey(LENGTH_UNITS, state.lenActive).toCm;
+      var wu = strParam(p, 'wu', wtKeys()); if (wu) state.wtActive = wu;
+      var wt = setParam(p, 'wt', LIMITS.weight); if (wt !== null) state.wtG = wt * unitByKey(WEIGHT_UNITS, state.wtActive).toG;
+      var tc = setParam(p, 'tc', LIMITS.tempC); if (tc !== null) state.tempC = tc;
+      var vu = strParam(p, 'vu', volKeys()); if (vu) state.volActive = vu;
+      var v = setParam(p, 'v', LIMITS.volume); if (v !== null) state.volMl = v * unitByKey(VOLUME_UNITS, state.volActive).toMl;
+      var gu = strParam(p, 'gu', goldKeys()); if (gu) state.goldActive = gu;
+      var g = setParam(p, 'g', LIMITS.gold); if (g !== null) state.goldG = g * unitByKey(GOLD_UNITS, state.goldActive).toG;
+      var m = setParam(p, 'm', LIMITS.meat); if (m !== null) state.meatVal = m;
+      var mu = strParam(p, 'mu', ['geun', 'g']); if (mu) state.meatUnit = mu;
+      var mk = strParam(p, 'mk', ['meat', 'produce']); if (mk) state.meatType = mk;
+    }
+
+    function fillInputsFromState() {
+      $('pyeongInput').value = fmtNum(state.pyeong, 2);
+      $('sqmInput').value = fmtNum(toSqm(state.pyeong), 2);
+      $('widthInput').value = fmtNum(state.width, 2);
+      $('heightInput').value = fmtNum(state.height, 2);
+      $('priceInput').value = String(roundHalfUp(state.price));
+      $('priceAreaInput').value = fmtNum(state.priceArea, 4);
+      setPriceUnit(state.priceUnit, { silent: true });
+
+      var lenInputs = document.querySelectorAll('.len-input');
+      for (var i = 0; i < lenInputs.length; i++) {
+        var lu = unitByKey(LENGTH_UNITS, lenInputs[i].getAttribute('data-unit'));
+        if (lu) lenInputs[i].value = fmtNum(state.lenCm / lu.toCm, 4);
+      }
+      var wtInputs = document.querySelectorAll('.wt-input');
+      for (var j = 0; j < wtInputs.length; j++) {
+        var wu = unitByKey(WEIGHT_UNITS, wtInputs[j].getAttribute('data-unit'));
+        if (wu) wtInputs[j].value = fmtNum(state.wtG / wu.toG, 4);
+      }
+      $('temp-c').value = fmtNum(state.tempC, 1);
+      $('temp-f').value = fmtNum(cToF(state.tempC), 1);
+      var volInputs = document.querySelectorAll('.vol-input');
+      for (var k = 0; k < volInputs.length; k++) {
+        var vu = unitByKey(VOLUME_UNITS, volInputs[k].getAttribute('data-unit'));
+        if (vu) volInputs[k].value = fmtNum(state.volMl / vu.toMl, 4);
+      }
+      var goldInputs = document.querySelectorAll('.gold-input');
+      for (var z = 0; z < goldInputs.length; z++) {
+        var gu = unitByKey(GOLD_UNITS, goldInputs[z].getAttribute('data-unit'));
+        if (gu) goldInputs[z].value = fmtNum(state.goldG / gu.toG, 4);
+      }
+      $('meatVal').value = fmtNum(state.meatVal, 4);
+    }
+
+    function resetAll() {
+      Object.keys(DEFAULT_STATE).forEach(function (k) { state[k] = DEFAULT_STATE[k]; });
+      valid = { area: true, rect: true, price: true, length: true, weight: true, temp: true, volume: true, gold: true, meat: true };
+      ['pyeongInput', 'sqmInput', 'widthInput', 'heightInput', 'priceInput', 'priceAreaInput', 'temp-c', 'temp-f', 'meatVal'].forEach(function (id) { setInvalid($(id), false); });
+      ['areaMsg', 'rectMsg', 'priceMsg', 'lenMsg', 'wtMsg', 'tempMsg', 'volMsg', 'goldMsg', 'meatMsg'].forEach(function (id) { setText(id, ''); });
+      var all = document.querySelectorAll('.len-input, .wt-input, .vol-input, .gold-input');
+      for (var i = 0; i < all.length; i++) setInvalid(all[i], false);
+      fillInputsFromState();
+      renderAreaSummary();
+      renderRect();
+      renderPrice();
+      renderMeat();
+      setTab('area');
+      syncUrl();
+      toast('기본값으로 되돌렸어요');
+    }
+
+    /* ============================================================
+       이벤트 연결
+       ============================================================ */
+    function bind() {
+      TABS.forEach(function (k) {
+        var btn = $('tab-' + k);
+        if (!btn) return;
+        btn.addEventListener('click', function () { setTab(k); });
+        btn.addEventListener('keydown', function (e) {
+          var idx = TABS.indexOf(k), next = null;
+          if (e.key === 'ArrowRight') next = TABS[(idx + 1) % TABS.length];
+          else if (e.key === 'ArrowLeft') next = TABS[(idx - 1 + TABS.length) % TABS.length];
+          else if (e.key === 'Home') next = TABS[0];
+          else if (e.key === 'End') next = TABS[TABS.length - 1];
+          if (next) { e.preventDefault(); setTab(next); $('tab-' + next).focus(); }
+        });
+      });
+
+      $('pyeongInput').addEventListener('input', onPyeongInput);
+      $('sqmInput').addEventListener('input', onSqmInput);
+      $('widthInput').addEventListener('input', onRectInput);
+      $('heightInput').addEventListener('input', onRectInput);
+
+      var presets = document.querySelectorAll('#presetRow .preset');
+      for (var i = 0; i < presets.length; i++) {
+        presets[i].addEventListener('click', function () {
+          var sqm = Number(this.getAttribute('data-sqm'));
+          state.pyeong = toPyeong(sqm);
+          valid.area = true;
+          setInvalid($('pyeongInput'), false);
+          setText('areaMsg', '');
+          $('pyeongInput').value = fmtNum(state.pyeong, 2);
+          $('sqmInput').value = fmtNum(sqm, 2);
+          renderAreaSummary();
+          syncUrl();
+        });
+      }
+
+      $('priceInput').addEventListener('input', onPriceInput);
+      $('priceAreaInput').addEventListener('input', onPriceAreaInput);
+      $('priceUnitPyeong').addEventListener('click', function () { setPriceUnit('pyeong'); });
+      $('priceUnitSqm').addEventListener('click', function () { setPriceUnit('sqm'); });
+      var priceChips = document.querySelectorAll('.chip[data-price]');
+      for (var c = 0; c < priceChips.length; c++) {
+        priceChips[c].addEventListener('click', function () {
+          state.price = Number(this.getAttribute('data-price'));
+          $('priceInput').value = String(state.price);
+          valid.price = true;
+          setInvalid($('priceInput'), false);
+          setText('priceMsg', '');
+          renderPrice();
+          syncUrl();
+        });
+      }
+
+      var lenInputs = document.querySelectorAll('.len-input');
+      for (var a = 0; a < lenInputs.length; a++) {
+        lenInputs[a].addEventListener('input', function () {
+          onUnitGroupInput(this, '.len-input', LENGTH_UNITS, 'toCm', LIMITS.length, 'lenMsg', 'length', 'lenCm', 'lenActive', 4, 'length');
+        });
+      }
+      var wtInputs = document.querySelectorAll('.wt-input');
+      for (var b = 0; b < wtInputs.length; b++) {
+        wtInputs[b].addEventListener('input', function () {
+          onUnitGroupInput(this, '.wt-input', WEIGHT_UNITS, 'toG', LIMITS.weight, 'wtMsg', 'weight', 'wtG', 'wtActive', 4, 'weight');
+        });
+      }
+
+      $('temp-c').addEventListener('input', onTempCInput);
+      $('temp-f').addEventListener('input', onTempFInput);
+      var tempChips = document.querySelectorAll('.chip[data-tempc]');
+      for (var d = 0; d < tempChips.length; d++) {
+        tempChips[d].addEventListener('click', function () {
+          setTempC(Number(this.getAttribute('data-tempc')));
+        });
+      }
+
+      var volInputs = document.querySelectorAll('.vol-input');
+      for (var e = 0; e < volInputs.length; e++) {
+        volInputs[e].addEventListener('input', function () {
+          onUnitGroupInput(this, '.vol-input', VOLUME_UNITS, 'toMl', LIMITS.volume, 'volMsg', 'volume', 'volMl', 'volActive', 4, 'volume');
+        });
+      }
+      var goldInputs = document.querySelectorAll('.gold-input');
+      for (var f = 0; f < goldInputs.length; f++) {
+        goldInputs[f].addEventListener('input', function () {
+          onUnitGroupInput(this, '.gold-input', GOLD_UNITS, 'toG', LIMITS.gold, 'goldMsg', 'gold', 'goldG', 'goldActive', 4, 'gold');
+        });
+      }
+
+      $('meatVal').addEventListener('input', onMeatInput);
+      $('meatUnitGeun').addEventListener('click', function () { setMeatOption('meatUnit', 'geun'); });
+      $('meatUnitG').addEventListener('click', function () { setMeatOption('meatUnit', 'g'); });
+      $('meatTypeMeat').addEventListener('click', function () { setMeatOption('meatType', 'meat'); });
+      $('meatTypeProduce').addEventListener('click', function () { setMeatOption('meatType', 'produce'); });
+
+      $('pyeongTable').addEventListener('click', function (ev) {
+        var tr = ev.target.closest ? ev.target.closest('tr[data-pyeong]') : null;
+        if (!tr) return;
+        var p = Number(tr.getAttribute('data-pyeong'));
+        var row = null, rows = pyeongTableRows();
+        for (var r = 0; r < rows.length; r++) if (rows[r].pyeong === p) row = rows[r];
+        if (row) copyText(row.copy, row.copy + ' 복사했어요');
+      });
+
+      $('shareBtn').addEventListener('click', function () {
+        copyText(buildShareUrl(), '공유 링크를 복사했어요');
+      });
+      $('copyResultBtn').addEventListener('click', function () {
+        copyText(createSummary(), '결과를 복사했어요');
+      });
+      $('resetBtn').addEventListener('click', resetAll);
+    }
+
+    function init() {
+      applyParams();
+      fillInputsFromState();
+      renderAreaSummary();
+      renderRect();
+      renderPrice();
+      renderMeat();
+      setTab(state.tab, { silent: true });
+      bind();
+      syncUrl();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+
+    /* ============================================================
+       외부 노출(읽기 전용 API — 검증용)
+       ============================================================ */
+    window.UnitPyeongCalc = {
+      K: K, LIMITS: LIMITS, MSG: MSG, PRESETS: PRESETS, PYEONG_TABLE: PYEONG_TABLE,
+      LENGTH_UNITS: LENGTH_UNITS, WEIGHT_UNITS: WEIGHT_UNITS, VOLUME_UNITS: VOLUME_UNITS, GOLD_UNITS: GOLD_UNITS,
+      roundTo: roundTo, roundHalfUp: roundHalfUp, fmtNum: fmtNum, fmtFixed: fmtFixed,
+      fmtInt: fmtInt, fmtWon: fmtWon, fmtKoreanWon: fmtKoreanWon, plainNum: plainNum,
+      toSqm: toSqm, toPyeong: toPyeong, areaModel: areaModel, rectModel: rectModel, priceModel: priceModel,
+      cToF: cToF, fToC: fToC, meatModel: meatModel, pyeongTableRows: pyeongTableRows,
+      convertLength: convertLength, convertWeight: convertWeight, convertVolume: convertVolume, convertGold: convertGold,
+      createSummary: createSummary, buildShareUrl: buildShareUrl,
+      getState: function () { var o = {}; Object.keys(state).forEach(function (k) { o[k] = state[k]; }); return o; },
+      getValid: function () { var o = {}; Object.keys(valid).forEach(function (k) { o[k] = valid[k]; }); return o; },
+      setTab: setTab
+    };
+  })();
+</script>
+  <!-- Private, cookie-less visitor stats (GoatCounter) — dashboard visible only to the logged-in owner -->
+  <script data-goatcounter="https://koreansumilim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
